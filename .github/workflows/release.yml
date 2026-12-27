@@ -114,7 +114,8 @@ jobs:
         with:
           persist-credentials: false
       # The notes concatenate the version's section of every crate's CHANGELOG.
-      # A pre-release is depended on by its exact version.
+      # Each crate is a level 2 heading, so the level 3 headings of its changelog
+      # stay below it. A pre-release is depended on by its exact version.
       - name: Write the release notes
         run: |
           version="${GITHUB_REF_NAME#v}"
@@ -132,10 +133,11 @@ jobs:
                 index($0, "## [" v "]") == 1 { found = 1; next }
                 found && /^## / { exit }
                 found && /^\[[^]]+\]: / { exit }
-                found { print }
+                found && !started && /^$/ { next }
+                found { started = 1; print }
               ' "${dir}CHANGELOG.md")
               if [ -z "$section" ]; then continue; fi
-              echo "### $name"
+              echo "## $name"
               echo
               echo "$section"
               echo

@@ -25,9 +25,12 @@ updates:
     groups:
       crates:
         patterns: ["*"]
-    # gio and glib stay on the 0.18 line of the gtk crate Tauri uses.
+    # gio and glib stay on the 0.18 line of the gtk crate Tauri uses, and windows
+    # on the 0.62 line Tauri and Iced use, so an app builds one version of each.
     ignore:
       - dependency-name: gio
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: glib
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: windows
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
