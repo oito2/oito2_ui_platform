@@ -9,7 +9,7 @@
 ## Início
 
 1. A **thread da plataforma** (`oito2-platform-watch`) começa e anexa as fontes; `watch` só continua depois que ela avisa que estão anexadas.
-2. A **thread emissora** (`oito2-platform-emit`) começa, lê as configurações e chama `on_change` com elas, sempre. Como as fontes já estão anexadas, uma mudança feita durante essa leitura é informada em seguida, não se perde.
+2. A **thread emissora** (`oito2-platform-emit`) começa, lê as configurações e chama `on_change` com elas, sempre; `watch` retorna sem esperar por isso. Como as fontes já estão anexadas, uma mudança feita durante essa leitura é informada em seguida, não se perde.
 
 ## Eventos de mudança
 

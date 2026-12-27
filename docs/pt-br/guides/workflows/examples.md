@@ -108,3 +108,5 @@ fn main() {
     println!("{}", contrast::foreground_for(accent));
 }
 ```
+
+Um toolkit que guarda os canais como `f32`, como o Iced, converte com `Color::from_f32` e `Color::to_f32`. Alargar cada canal à mão mantém o erro de arredondamento do `f32`, e o `ensure` pode então dar uma cor com um nível de diferença.

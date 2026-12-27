@@ -108,3 +108,5 @@ fn main() {
     println!("{}", contrast::foreground_for(accent));
 }
 ```
+
+A toolkit that stores its channels as `f32`, such as Iced, converts with `Color::from_f32` and `Color::to_f32`. Widening each channel by hand keeps the rounding error of the `f32`, and `ensure` can then give a color one level off.

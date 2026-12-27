@@ -9,7 +9,7 @@
 ## Start
 
 1. The **platform thread** (`oito2-platform-watch`) starts and attaches its sources; `watch` goes on only after it reports that they are attached.
-2. The **emitter thread** (`oito2-platform-emit`) starts, reads the settings and calls `on_change` with them, always. Since the sources are already attached, a change made during this read is reported next, not lost.
+2. The **emitter thread** (`oito2-platform-emit`) starts, reads the settings and calls `on_change` with them, always; `watch` returns without waiting for it. Since the sources are already attached, a change made during this read is reported next, not lost.
 
 ## Change Events
 

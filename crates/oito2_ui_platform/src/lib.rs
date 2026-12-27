@@ -85,7 +85,8 @@ pub fn read_system_settings() -> SystemSettings {
 /// Watches the settings of the running platform and calls `on_change` with
 /// the current [`RawSettings`] and then with the new ones after each change,
 /// from a thread of the returned [`SettingsWatcher`], until the watcher is
-/// dropped.
+/// dropped. It returns once the change notifications are attached, without
+/// waiting for the settings to be read.
 ///
 /// On Linux it watches GSettings, the configuration files and the settings
 /// portal, on a GLib main context of its own: it needs no main loop from the

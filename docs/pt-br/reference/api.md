@@ -31,7 +31,7 @@ A documentação completa, com todas as assinaturas, fica no docs.rs (`cargo doc
 | `SettingValue` | enum | Um valor GSettings: `Text(String)`, `Flag(bool)`, `Int(i64)` ou `Double(f64)`; o `RawSettings` os lê com `gsetting_text`, `gsetting_flag`, `gsetting_int` e `gsetting_double` |
 | `raw::schemas`, `raw::files`, `raw::GSETTINGS_KEYS` | consts | Os schemas, chaves e arquivos que os leitores usam |
 | `SystemSettings` | struct | `{ platform, desktop_environment, window_control_style, window_button_layout, accent_color, color_scheme, high_contrast, reduce_motion, text_scale_factor, cursor_size, roundness, density }`; `fallback`, `compose` |
-| `Color` | struct | Uma cor sRGB com canais `f64`: `{ r, g, b, a }`; `rgb`, `from_rgb8`, `from_hex`, `to_rgba8`, `to_hex`, `BLACK`, `WHITE` |
+| `Color` | struct | Uma cor sRGB com canais `f64`: `{ r, g, b, a }`; `rgb`, `from_rgb8`, `from_f32`, `from_hex`, `to_rgba8`, `to_f32`, `to_hex`, `BLACK`, `WHITE` |
 | `contrast` | módulo | `luminance`, `ratio`, `min_ratio`, `foreground_for`, `ensure` |
 
 ## `oito2_ui_platform`

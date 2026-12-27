@@ -17,6 +17,13 @@
 
 use core::fmt;
 
+/// The halves of an 8-bit level between 0 and 1.
+const HALF_LEVELS: f64 = 510.0;
+
+/// How far from a half of an 8-bit level, in halves, a channel computed as
+/// `f32` can end up.
+const F32_NOISE: f64 = 1e-3;
+
 /// An sRGB color with channels from 0 to 1.
 ///
 /// The channels keep their full precision, so a color mixed from others is
@@ -52,6 +59,34 @@ impl Color {
             f64::from(g) / 255.0,
             f64::from(b) / 255.0,
         )
+    }
+
+    /// A color from the red, green, blue and alpha channels of a toolkit that
+    /// stores them as `f32`.
+    ///
+    /// Widening an `f32` keeps its rounding error, which can turn a channel
+    /// halfway between two 8-bit levels, such as the mix of two colors, into
+    /// one just below the half, rounded to the wrong level later. A channel
+    /// that close to an 8-bit level or to the half between two becomes exactly
+    /// that value; any other is widened as it is.
+    pub fn from_f32(channels: [f32; 4]) -> Self {
+        let [r, g, b, a] = channels.map(|channel| {
+            let channel = f64::from(channel);
+            let halves = channel * HALF_LEVELS;
+            let nearest = halves.round();
+            if (halves - nearest).abs() < F32_NOISE {
+                nearest / HALF_LEVELS
+            } else {
+                channel
+            }
+        });
+        Self { r, g, b, a }
+    }
+
+    /// The red, green, blue and alpha channels as `f32`, for a toolkit that
+    /// stores them so.
+    pub fn to_f32(self) -> [f32; 4] {
+        [self.r, self.g, self.b, self.a].map(|channel| channel as f32)
     }
 
     /// Parses `#RRGGBB` or `#RRGGBBAA`, in upper or lower case. Any other
@@ -117,6 +152,27 @@ mod tests {
         ] {
             assert_eq!(Color::from_hex(text), None, "{text}");
         }
+    }
+
+    #[test]
+    fn f32_channels_keep_the_halves_between_levels() {
+        for level in 0..=u8::MAX {
+            let channel = f32::from(level) / 255.0;
+            let color = Color::from_f32([channel; 4]);
+            assert_eq!(color.to_rgba8(), [level; 4]);
+            assert_eq!(color.to_f32(), [channel; 4]);
+        }
+        for level in 0..u8::MAX {
+            // The mix of two neighbor levels, computed as f32.
+            let channel = (f32::from(level) / 255.0 + f32::from(level + 1) / 255.0) / 2.0;
+            assert_eq!(Color::from_f32([channel; 4]).to_rgba8(), [level + 1; 4]);
+        }
+        // A channel that isn't on a half is only widened.
+        let color = Color::from_f32([0.3337, 0.1234, 0.0, 1.0]);
+        assert_eq!(
+            (color.r, color.g),
+            (f64::from(0.3337_f32), f64::from(0.1234_f32))
+        );
     }
 
     #[test]
