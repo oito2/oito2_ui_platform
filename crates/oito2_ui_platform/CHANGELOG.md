@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** the crate is now `oito2_ui_platform`; it was `oito2_settings`. Replace the dependency and the `oito2_settings::` paths; no type, function or JSON name changed with the new name. It depends on `oito2_ui_core`, which replaces `oito2_foundation` and is still re-exported as `foundation`.
+- **Breaking:** the re-exported `SystemSettings` gains `roundness` and `density`, and `foundation::Density` is now `foundation::InputDensity` (see the `oito2_ui_core` changelog).
+- **Breaking:** the crate is now `oito2_ui_platform`; it was `oito2_settings`. Replace the dependency and the `oito2_settings::` paths. It depends on `oito2_ui_core`, which replaces `oito2_foundation` and is still re-exported as `foundation`.
 - The version jumps from 0.2 to 0.8: until 1.0.0 the minor version is the one of the OITO2 UI specification the crate implements. While 0.8.0 is in pre-release the API may change between alphas, so pin the exact version.
 - License: GPL-3.0-or-later instead of GPL-3.0-only.
 - The `serde` feature needs `serde` 1.0.230 or later; 1.0.229 was yanked.

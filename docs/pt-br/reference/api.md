@@ -11,8 +11,10 @@ A documentação completa, com todas as assinaturas, fica no docs.rs (`cargo doc
 | Item | Tipo | Finalidade |
 |---|---|---|
 | `OperatingSystem` | enum | `Android`, `Fuchsia`, `Ios`, `Linux`, `Macos`, `Windows`; `current`, `as_str`, `from_name`, `ALL` |
-| `Platform` | struct | `{ os, is_web }`; `new`, `current`, `is_desktop_native`, `is_touch`, `is_web_touch`, `uses_touch_input`, `is_linux`, `is_windows`, `is_macos`, `is_android`, `is_ios`, `density` |
-| `Density` | enum | `Pointer`, `Touch` |
+| `Platform` | struct | `{ os, is_web }`; `new`, `current`, `is_desktop_native`, `is_touch`, `is_web_touch`, `uses_touch_input`, `is_linux`, `is_windows`, `is_macos`, `is_android`, `is_ios`, `input_density` |
+| `InputDensity` | enum | `Pointer`, `Touch` |
+| `Roundness` | enum | `Round`, `SlightlyRound`, `Square`; `as_str`, `from_name`, `ALL` |
+| `Density` | enum | `Compact`, `Standard`, `Spacious`; `as_str`, `from_name`, `ALL` |
 | `DesktopEnvironment` | enum | 10 desktops e `Unknown`; `detect`, `as_str`, `from_name`, `ALL` |
 | `WindowButton` | enum | `Minimize`, `Maximize`, `Close`; `as_str` |
 | `WindowButtonLayout` | struct | `{ leading, trailing }`; `new`, `parse_gnome`, `parse_kde`, `parse_xfwm`, `default_for`, `is_empty` |
@@ -26,7 +28,7 @@ A documentação completa, com todas as assinaturas, fica no docs.rs (`cargo doc
 | `ConfigValues` | struct | Os valores dos arquivos de configuração do desktop |
 | `SettingValue` | enum | Um valor GSettings: `Text(String)`, `Flag(bool)`, `Int(i64)` ou `Double(f64)`; o `RawSettings` os lê com `gsetting_text`, `gsetting_flag`, `gsetting_int` e `gsetting_double` |
 | `raw::schemas`, `raw::files`, `raw::GSETTINGS_KEYS` | consts | Os schemas, chaves e arquivos que os leitores usam |
-| `SystemSettings` | struct | `{ platform, desktop_environment, window_control_style, window_button_layout, accent_color, color_scheme, high_contrast, reduce_motion, text_scale_factor, cursor_size }`; `fallback`, `compose` |
+| `SystemSettings` | struct | `{ platform, desktop_environment, window_control_style, window_button_layout, accent_color, color_scheme, high_contrast, reduce_motion, text_scale_factor, cursor_size, roundness, density }`; `fallback`, `compose` |
 
 ## `oito2_ui_platform`
 
@@ -57,7 +59,7 @@ let mut settings = SystemSettings::fallback(
 settings.high_contrast = true;
 ```
 
-`ColorScheme`, `Density`, `WindowButton` e `WindowButtonLayout` são conjuntos fechados e continuam exaustivos.
+`ColorScheme`, `InputDensity`, `Roundness`, `Density`, `WindowButton` e `WindowButtonLayout` são conjuntos fechados e continuam exaustivos.
 
 ## Features
 

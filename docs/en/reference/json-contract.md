@@ -16,7 +16,9 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
 | `WindowControlStyle` | lowercase | `gnome`, `breeze`, `xfwm`, `cosmic`, `windows`, `macos`, `none` |
 | `DecorationMode` | kebab-case | `native`, `undecorated`, `gtk-headerless` |
 | `AccentColor` | lowercase | `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `purple`, `slate` |
-| `ColorScheme`, `Density` | lowercase | `light`, `dark`; `pointer`, `touch` |
+| `ColorScheme`, `InputDensity` | lowercase | `light`, `dark`; `pointer`, `touch` |
+| `Roundness` | camelCase | `round`, `slightlyRound`, `square` |
+| `Density` | lowercase | `compact`, `standard`, `spacious` |
 | `SettingValue` | untagged | a JSON string, boolean or number (`Int` for integers, `Double` for numbers with a fraction or exponent) |
 
 ## `RawSettings`
@@ -73,7 +75,9 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
   "highContrast": false,
   "reduceMotion": null,
   "textScaleFactor": null,
-  "cursorSize": null
+  "cursorSize": null,
+  "roundness": null,
+  "density": null
 }
 ```
 

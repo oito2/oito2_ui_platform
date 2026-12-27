@@ -101,7 +101,7 @@ impl fmt::Display for OperatingSystem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
-pub enum Density {
+pub enum InputDensity {
     /// A mouse or trackpad drives the interface.
     Pointer,
     /// Fingers drive the interface, so controls are larger.
@@ -181,12 +181,13 @@ impl Platform {
         self.os == OperatingSystem::Ios
     }
 
-    /// The density for this platform: touch for touch input, pointer otherwise.
-    pub fn density(self) -> Density {
+    /// The input density of this platform: touch for touch input, pointer
+    /// otherwise.
+    pub fn input_density(self) -> InputDensity {
         if self.uses_touch_input() {
-            Density::Touch
+            InputDensity::Touch
         } else {
-            Density::Pointer
+            InputDensity::Pointer
         }
     }
 }

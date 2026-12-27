@@ -17,8 +17,8 @@
 //! detection, window button layout, window control style, decoration mode and
 //! the composition of system settings. Pure Rust: no I/O, no toolkit bindings.
 //!
-//! The rules mirror the `oito2_ui` Flutter packages, the source of truth, and
-//! are checked against its parity fixture. [`RawSettings`] holds what a
+//! The rules are those of the OITO2 UI behavior specification and are checked
+//! against its conformance vectors. [`RawSettings`] holds what a
 //! platform reader collects (the `oito2_ui_platform` crate does the reading);
 //! [`SystemSettings::compose`] turns it into the settings an app follows, and
 //! [`SystemSettings::fallback`] derives them from the platform alone.
@@ -39,6 +39,7 @@ mod accent_color;
 mod color_scheme;
 mod decoration_mode;
 mod desktop_environment;
+mod geometry;
 mod platform;
 pub mod raw;
 mod system_settings;
@@ -50,7 +51,8 @@ pub use accent_color::AccentColor;
 pub use color_scheme::ColorScheme;
 pub use decoration_mode::{DecorationMode, ParseDecorationModeError};
 pub use desktop_environment::DesktopEnvironment;
-pub use platform::{Density, OperatingSystem, Platform};
+pub use geometry::{Density, Roundness};
+pub use platform::{InputDensity, OperatingSystem, Platform};
 pub use raw::{ConfigValues, RawSettings, SettingValue};
 pub use system_settings::SystemSettings;
 pub use window_button_layout::{WindowButton, WindowButtonLayout};

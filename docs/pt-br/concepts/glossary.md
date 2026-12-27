@@ -17,7 +17,7 @@
 | **Fallback** | `SystemSettings::fallback`: as configurações de uma plataforma sem nada lido. |
 | **GSettings** | O armazenamento de configurações do GNOME (geralmente sobre o dconf), lido pelo GIO. |
 | **Run loop principal** | O loop de eventos da thread principal de um aplicativo macOS, que entrega as notificações do sistema. |
-| **Fixture de paridade** | `foundation.json`, exportado pelo oito2_ui com o resultado esperado de cada caso das regras. |
+| **Vetores de conformidade** | Arquivos JSON da especificação do OITO2 UI com o resultado esperado de cada caso das regras. |
 | **Configurações brutas** | `RawSettings`: os valores como o sistema os guarda, antes de qualquer regra. |
 | **Portal de configurações** | `org.freedesktop.portal.Settings`, a interface do XDG desktop portal que expõe as chaves `org.freedesktop.appearance` via D-Bus. |
 | **Configurações do sistema** | `SystemSettings`: o que um app segue — plataforma, desktop, estilo dos controles, layout dos botões, destaque, esquema de cores, alto contraste, movimento reduzido, escala de texto, tamanho do cursor. |

@@ -16,7 +16,9 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
 | `WindowControlStyle` | minúsculas | `gnome`, `breeze`, `xfwm`, `cosmic`, `windows`, `macos`, `none` |
 | `DecorationMode` | kebab-case | `native`, `undecorated`, `gtk-headerless` |
 | `AccentColor` | minúsculas | `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `purple`, `slate` |
-| `ColorScheme`, `Density` | minúsculas | `light`, `dark`; `pointer`, `touch` |
+| `ColorScheme`, `InputDensity` | minúsculas | `light`, `dark`; `pointer`, `touch` |
+| `Roundness` | camelCase | `round`, `slightlyRound`, `square` |
+| `Density` | minúsculas | `compact`, `standard`, `spacious` |
 | `SettingValue` | sem tag | uma string, um booleano ou um número JSON (`Int` para inteiros, `Double` para números com fração ou expoente) |
 
 ## `RawSettings`
@@ -73,7 +75,9 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
   "highContrast": false,
   "reduceMotion": null,
   "textScaleFactor": null,
-  "cursorSize": null
+  "cursorSize": null,
+  "roundness": null,
+  "density": null
 }
 ```
 

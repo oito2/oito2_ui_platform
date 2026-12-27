@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Roundness` (`Round`, `SlightlyRound`, `Square`) and `Density` (`Compact`, `Standard`, `Spacious`), and the `SystemSettings` fields `roundness` and `density`, serialized as `roundness` and `density`. They are `None` for now: no store is read for them yet.
+
 ### Changed
 
-- **Breaking:** the crate is now `oito2_ui_core`; it was `oito2_foundation`. Replace the dependency and the `oito2_foundation::` paths; no type, function or JSON name changed with the new name.
+- **Breaking:** the pointer or touch enum `Density` is now `InputDensity`, and `Platform::density` is `Platform::input_density`. `Density` is the density of the specification.
+- The rules are tested against the conformance vectors of the OITO2 UI specification 0.8.1 instead of the fixture of the Flutter packages. No rule changed.
+
+- **Breaking:** the crate is now `oito2_ui_core`; it was `oito2_foundation`. Replace the dependency and the `oito2_foundation::` paths.
 - The version jumps from 0.2 to 0.8: until 1.0.0 the minor version is the one of the OITO2 UI specification the crate implements. While 0.8.0 is in pre-release the API may change between alphas, so pin the exact version.
 - License: GPL-3.0-or-later instead of GPL-3.0-only.
 - The `serde` feature needs `serde` 1.0.230 or later; 1.0.229 was yanked.

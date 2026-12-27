@@ -21,7 +21,7 @@ OITO2 UI Platform holds the platform rules shared by the Rust side of oito2: `oi
 - [Composition rules](architecture/composition.md) — how `compose` turns raw values into settings, per desktop.
 - [Readers](architecture/readers.md) — how each platform's stores are read.
 - [Watchers](architecture/watchers.md) — threads, debounce, deduplication and stopping.
-- [Parity with oito2_ui](architecture/parity.md) — the fixture, its tests and its workflow.
+- [Conformance](architecture/conformance.md) — the vectors of the specification, their tests and their workflow.
 
 ## 📖 Guides
 

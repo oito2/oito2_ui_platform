@@ -18,6 +18,7 @@ Where each `SystemSettings` value comes from on each system; the sections below 
 | `reduce_motion` | Portal, GSettings, `kdeglobals` | `UISettings` | `NSWorkspace` |
 | `text_scale_factor` | GSettings, `kcmfonts`, `xsettings.xml` | `UISettings` | `None` |
 | `cursor_size` | GSettings, `kcminputrc`, `xsettings.xml`, COSMIC and LXQt files | `None` | `None` |
+| `roundness`, `density` | `None` (not read yet) | `None` | `None` |
 
 ## Linux — Session
 

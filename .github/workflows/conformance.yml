@@ -1,0 +1,66 @@
+name: Conformance
+
+# Checks the copy of the OITO2 UI conformance vectors in
+# crates/oito2_ui_core/tests/vectors:
+#   - on every push and pull request, the copy equals the release tag that its
+#     source.json names, so nobody edits a vector by hand;
+#   - every week and on demand, it also equals the vectors of the newest
+#     release. A failure there means the specification moved: run
+#     tools/sync-conformance.sh with the new tag and port the change.
+# The vectors themselves run with the tests of oito2_ui_core.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Every Monday at 06:00 UTC.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  VECTORS: crates/oito2_ui_core/tests/vectors
+
+jobs:
+  vectors:
+    name: Vectors match the specification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Every tag of the product, outside the files git tracks here.
+      - name: Check out the specification
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: oito2/oito2_ui
+          path: target/oito2_ui
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The copy equals its release
+        run: |
+          tools/sync-conformance.sh target/oito2_ui "$(jq -r .tag "$VECTORS/source.json")"
+          git add --intent-to-add "$VECTORS"
+          git diff --exit-code -- "$VECTORS"
+      # index.json and source.json change with every release; only the suites
+      # tell whether a rule moved.
+      - name: The newest release has the same suites
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          newest="$(git -C target/oito2_ui tag --list 'v*' --sort=-version:refname \
+            | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !found { print; found = 1 }')"
+          tools/sync-conformance.sh target/oito2_ui "$newest"
+          git diff --exit-code -- "$VECTORS" \
+            ":(exclude)$VECTORS/index.json" ":(exclude)$VECTORS/source.json"

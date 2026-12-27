@@ -6,7 +6,7 @@ Thanks for your interest in OITO2 UI Platform. This guide covers the development
 
 ## Where Changes Start
 
-oito2_ui is the source of truth of every rule in `oito2_ui_core`. A new desktop, a new setting or a different fallback is changed there first, reaches its parity fixture (`tools/parity/fixtures/foundation.json`), and only then is ported here. Bugs in the Rust readers, watchers and API are fixed directly in this repository.
+The [OITO2 UI specification](https://github.com/oito2/oito2_ui/tree/main/spec) is the source of truth of every rule in `oito2_ui_core`. A new desktop, a new setting or a different fallback is changed there first, with its conformance vectors, and only then is ported here. Bugs in the Rust readers, watchers and API are fixed directly in this repository.
 
 ## Development Setup
 
@@ -25,9 +25,10 @@ cargo install cargo-deny --locked
 
 | Path | Content |
 |---|---|
-| `crates/oito2_ui_core/` | Pure types and rules; `tests/parity.rs` and `tests/compose.rs`; the parity fixture under `tests/fixtures/` |
+| `crates/oito2_ui_core/` | Pure types and rules; `tests/conformance.rs` and `tests/compose.rs`; the conformance vectors under `tests/vectors/` |
 | `crates/oito2_ui_platform/` | Platform readers (`src/linux/`, `src/windows/`, `src/macos/`), the watcher (`src/watcher.rs`), `examples/print_settings.rs` |
-| `.github/workflows/` | `ci.yml`, `parity.yml`, `release.yml` |
+| `tools/` | `sync-conformance.sh`, which copies the conformance vectors |
+| `.github/workflows/` | `ci.yml`, `conformance.yml`, `release.yml` |
 | `deny.toml` | Accepted licenses, ignored advisories and allowed sources |
 | `docs/` | This documentation, in English (`en/`) and Portuguese (`pt-br/`) |
 
@@ -54,9 +55,15 @@ cargo +1.90 check --workspace --all-targets --all-features --locked
 - **JSON contract.** The `serde` output stays identical to what the oito2_ui_svelte plugins send. New fields are optional and additive; every type with a `serde` contract has a serialization test.
 - **Linux stores** go through GIO (`gio`/`glib` 0.18, the line of the `gtk` crate Tauri uses) and the settings portal over `gio::DBusConnection`: no `gsettings` subprocess and no `zbus`.
 
-## Parity Fixture
+## Conformance Vectors
 
-`crates/oito2_ui_core/tests/fixtures/foundation.json` and `manifest.json` are copies of oito2_ui's fixtures. The weekly **Parity** workflow compares them with `oito2_ui@main` and fails when oito2_ui moved. To update, copy both files again, record the source commit in `tests/fixtures/README.md`, port the change and run the checks.
+`crates/oito2_ui_core/tests/vectors/` is a copy of the vectors of one release of the specification, named in its `source.json`; never edit it by hand. To move to another release, run the script with a clone of [oito2_ui](https://github.com/oito2/oito2_ui) and the tag, port the changes and run the checks:
+
+```bash
+tools/sync-conformance.sh ../oito2_ui v0.8.1
+```
+
+See [Conformance](docs/en/architecture/conformance.md) for the suites and the workflow.
 
 ## Manual Tests
 

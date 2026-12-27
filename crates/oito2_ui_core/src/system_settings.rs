@@ -18,13 +18,13 @@
 
 use crate::raw::schemas;
 use crate::{
-    AccentColor, ColorScheme, DesktopEnvironment, Platform, RawSettings, WindowButton,
-    WindowButtonLayout, WindowControlStyle,
+    AccentColor, ColorScheme, Density, DesktopEnvironment, Platform, RawSettings, Roundness,
+    WindowButton, WindowButtonLayout, WindowControlStyle,
 };
 
 /// The operating system preferences that shape an OITO2 app: platform,
 /// desktop environment, window controls, accent color, color scheme,
-/// contrast, motion, text scale and cursor size.
+/// contrast, motion, text scale, cursor size, corner roundness and density.
 #[derive(Debug, Clone, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
@@ -57,6 +57,12 @@ pub struct SystemSettings {
     /// The mouse cursor size in logical pixels, or `None` when it is unknown
     /// or left to the cursor theme's default.
     pub cursor_size: Option<u32>,
+    /// The corner roundness the desktop asks for, or `None` when it has no
+    /// such setting or it is unknown.
+    pub roundness: Option<Roundness>,
+    /// The interface density the desktop asks for, or `None` when it has no
+    /// such setting or it is unknown.
+    pub density: Option<Density>,
 }
 
 impl SystemSettings {
@@ -67,7 +73,8 @@ impl SystemSettings {
     /// The control style and button layout follow
     /// [`WindowControlStyle::resolve`] and [`WindowButtonLayout::default_for`];
     /// there is no accent color, no color scheme preference, high contrast
-    /// is off, and motion, text scale and cursor size are unknown.
+    /// is off, and motion, text scale, cursor size, roundness and density are
+    /// unknown.
     pub fn fallback(platform: Platform, desktop_environment: Option<DesktopEnvironment>) -> Self {
         let environment = if platform.is_linux() && platform.is_desktop_native() {
             Some(desktop_environment.unwrap_or(DesktopEnvironment::Unknown))
@@ -86,6 +93,8 @@ impl SystemSettings {
             reduce_motion: None,
             text_scale_factor: None,
             cursor_size: None,
+            roundness: None,
+            density: None,
         }
     }
 
@@ -143,6 +152,9 @@ impl SystemSettings {
     /// Outside native Linux only the system accent, high contrast, color
     /// scheme, reduced motion and text scale factor count; the cursor size is
     /// `None` and everything else follows [`SystemSettings::fallback`].
+    ///
+    /// The roundness and the density are always `None`: no store is read for
+    /// them.
     pub fn compose(raw: &RawSettings, platform: Platform) -> Self {
         let environment = if platform.is_linux() && platform.is_desktop_native() {
             Some(DesktopEnvironment::detect(
@@ -180,6 +192,8 @@ impl SystemSettings {
                 None => raw.system_text_scale_factor,
             },
             cursor_size: environment.and_then(|environment| linux_cursor_size(raw, environment)),
+            roundness: None,
+            density: None,
         }
     }
 }
@@ -430,7 +444,9 @@ mod tests {
                 "highContrast": false,
                 "reduceMotion": null,
                 "textScaleFactor": null,
-                "cursorSize": null
+                "cursorSize": null,
+                "roundness": null,
+                "density": null
             })
         );
         let back: SystemSettings = serde_json::from_value(json).unwrap();

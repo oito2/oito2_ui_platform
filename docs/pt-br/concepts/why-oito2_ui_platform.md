@@ -4,7 +4,7 @@
 
 # Por que o OITO2 UI Platform
 
-Os apps do oito2 seguem o desktop em que rodam: os botões da janela ficam onde o desktop os põe, no estilo do desktop, com a cor de destaque, o contraste e o esquema claro ou escuro dele. As regras que decidem isso não são triviais — dez desktops Linux guardam as preferências em lugares diferentes, com formatos e padrões diferentes — e foram escritas primeiro em Dart, para os pacotes Flutter do oito2_ui.
+Os apps do oito2 seguem o desktop em que rodam: os botões da janela ficam onde o desktop os põe, no estilo do desktop, com a cor de destaque, o contraste e o esquema claro ou escuro dele. As regras que decidem isso não são triviais — dez desktops Linux guardam as preferências em lugares diferentes, com formatos e padrões diferentes — e foram escritas primeiro em Dart, para os pacotes do oito2_ui_flutter.
 
 O lado Rust do oito2 precisa das mesmas regras duas vezes:
 
@@ -13,7 +13,7 @@ O lado Rust do oito2 precisa das mesmas regras duas vezes:
 
 Manter uma cópia por consumidor deixaria as duas divergirem. O OITO2 UI Platform é a cópia Rust única:
 
-- **Uma implementação** da detecção, da leitura dos layouts e da composição, testada contra a fixture que o oito2_ui exporta, para que Dart e Rust concordem caso a caso.
+- **Uma implementação** da detecção, da leitura dos layouts e da composição, testada contra os vetores de conformidade da especificação do OITO2 UI, para que Dart e Rust concordem caso a caso.
 - **Sem dependência de UI** — sem Tauri, sem toolkit: as regras puras (`oito2_ui_core`) não têm nenhuma dependência de sistema, e os leitores (`oito2_ui_platform`) dependem só do GIO no Linux e dos frameworks do sistema nos demais.
 - **O JSON dos plugins** — a saída `serde` é igual à que os plugins Tauri já enviam, então o código do webview não muda quando os plugins passarem a usar estes crates.
 - **Observação sem loop principal** — o observador do Linux roda o próprio contexto principal do GLib, então funciona dentro do Tauri (que roda o GTK) e dentro de um app winit ou Iced (que não roda).
