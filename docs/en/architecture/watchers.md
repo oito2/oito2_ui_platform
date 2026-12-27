@@ -4,13 +4,13 @@
 
 # Watchers
 
-`watch(on_change)` (feature `watch`) returns a `SettingsWatcher` built by `SettingsWatcher::start` in `crates/oito2_settings/src/watcher.rs`, with a platform part in `{linux,windows,macos}/watch.rs`.
+`watch(on_change)` (feature `watch`) returns a `SettingsWatcher` built by `SettingsWatcher::start` in `crates/oito2_ui_platform/src/watcher.rs`, with a platform part in `{linux,windows,macos}/watch.rs`.
 
 ## Start
 
 1. The settings are read once, synchronously, as the reference.
-2. The **emitter thread** (`oito2-settings-emit`) starts.
-3. The **platform thread** (`oito2-settings-watch`) starts and attaches its sources; `watch` returns only after it reports that they are attached, so no change right after `watch` returns is lost.
+2. The **emitter thread** (`oito2-platform-emit`) starts.
+3. The **platform thread** (`oito2-platform-watch`) starts and attaches its sources; `watch` returns only after it reports that they are attached, so no change right after `watch` returns is lost.
 
 ## Change Events
 

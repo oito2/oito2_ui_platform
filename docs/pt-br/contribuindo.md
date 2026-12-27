@@ -1,12 +1,12 @@
-# Como contribuir com o oito2_rs
+# Como contribuir com o OITO2 UI Platform
 
 🌐 **Idioma:** [English](../../CONTRIBUTING.md) · Português
 
-Obrigado pelo interesse no oito2_rs. Este guia cobre o ambiente de desenvolvimento, as regras que toda mudança segue e como as versões são publicadas.
+Obrigado pelo interesse no OITO2 UI Platform. Este guia cobre o ambiente de desenvolvimento, as regras que toda mudança segue e como as versões são publicadas.
 
 ## Onde as mudanças começam
 
-O oito2_ui é a fonte da verdade de toda regra do `oito2_foundation`. Um desktop novo, uma configuração nova ou um fallback diferente mudam primeiro lá, chegam à fixture de paridade dele (`tools/parity/fixtures/foundation.json`) e só então são portados para cá. Bugs nos leitores, nos observadores e na API Rust são corrigidos diretamente neste repositório.
+O oito2_ui é a fonte da verdade de toda regra do `oito2_ui_core`. Um desktop novo, uma configuração nova ou um fallback diferente mudam primeiro lá, chegam à fixture de paridade dele (`tools/parity/fixtures/foundation.json`) e só então são portados para cá. Bugs nos leitores, nos observadores e na API Rust são corrigidos diretamente neste repositório.
 
 ## Ambiente de desenvolvimento
 
@@ -15,8 +15,8 @@ O oito2_ui é a fonte da verdade de toda regra do `oito2_foundation`. Um desktop
 - [`cargo-deny`](https://github.com/EmbarkStudios/cargo-deny) para a verificação de licenças e advisories.
 
 ```bash
-git clone https://github.com/oito2/oito2_rs.git
-cd oito2_rs
+git clone https://github.com/oito2/oito2_ui_platform.git
+cd oito2_ui_platform
 rustup toolchain install 1.90 --profile minimal
 cargo install cargo-deny --locked
 ```
@@ -25,8 +25,8 @@ cargo install cargo-deny --locked
 
 | Caminho | Conteúdo |
 |---|---|
-| `crates/oito2_foundation/` | Tipos e regras puros; `tests/parity.rs` e `tests/compose.rs`; a fixture de paridade em `tests/fixtures/` |
-| `crates/oito2_settings/` | Leitores por plataforma (`src/linux/`, `src/windows/`, `src/macos/`), o observador (`src/watcher.rs`), `examples/print_settings.rs` |
+| `crates/oito2_ui_core/` | Tipos e regras puros; `tests/parity.rs` e `tests/compose.rs`; a fixture de paridade em `tests/fixtures/` |
+| `crates/oito2_ui_platform/` | Leitores por plataforma (`src/linux/`, `src/windows/`, `src/macos/`), o observador (`src/watcher.rs`), `examples/print_settings.rs` |
 | `.github/workflows/` | `ci.yml`, `parity.yml`, `release.yml` |
 | `deny.toml` | Licenças aceitas, advisories ignorados e origens permitidas |
 | `docs/` | Esta documentação, em inglês (`en/`) e português (`pt-br/`) |
@@ -50,20 +50,20 @@ cargo +1.90 check --workspace --all-targets --all-features --locked
 - **Cabeçalho de licença.** Todo arquivo `.rs` escrito à mão começa com o cabeçalho GPL-3.0 usado em `crates/*/src/lib.rs` ("Copyright (C) 2026  OITO2").
 - **Comentários em inglês**, descrevendo o que o código faz.
 - **Documentação.** Todo item público tem rustdoc (`#![deny(missing_docs)]`).
-- **Lints.** `unsafe_code` é proibido no workspace; os lints `unwrap_used`, `panic` e `todo` do clippy são negados (relaxados nos testes pelo `clippy.toml`). O `oito2_settings` declara os mesmos lints com `unsafe_code = "deny"`, e só `src/macos/watch.rs` permite código unsafe, cada bloco com um comentário `// SAFETY:`.
-- **Contrato JSON.** A saída `serde` continua idêntica à que os plugins do oito2_uikit enviam. Campos novos são opcionais e aditivos; todo tipo com contrato `serde` tem teste de serialização.
+- **Lints.** `unsafe_code` é proibido no workspace; os lints `unwrap_used`, `panic` e `todo` do clippy são negados (relaxados nos testes pelo `clippy.toml`). O `oito2_ui_platform` declara os mesmos lints com `unsafe_code = "deny"`, e só `src/macos/watch.rs` permite código unsafe, cada bloco com um comentário `// SAFETY:`.
+- **Contrato JSON.** A saída `serde` continua idêntica à que os plugins do oito2_ui_svelte enviam. Campos novos são opcionais e aditivos; todo tipo com contrato `serde` tem teste de serialização.
 - **Armazenamentos do Linux** passam pelo GIO (`gio`/`glib` 0.18, a linha do crate `gtk` que o Tauri usa) e pelo portal de configurações via `gio::DBusConnection`: sem subprocesso `gsettings` e sem `zbus`.
 
 ## Fixture de paridade
 
-`crates/oito2_foundation/tests/fixtures/foundation.json` e `manifest.json` são cópias das fixtures do oito2_ui. O workflow semanal **Parity** os compara com `oito2_ui@main` e falha quando o oito2_ui mudou. Para atualizar, copie os dois arquivos de novo, registre o commit de origem em `tests/fixtures/README.md`, porte a mudança e rode as verificações.
+`crates/oito2_ui_core/tests/fixtures/foundation.json` e `manifest.json` são cópias das fixtures do oito2_ui. O workflow semanal **Parity** os compara com `oito2_ui@main` e falha quando o oito2_ui mudou. Para atualizar, copie os dois arquivos de novo, registre o commit de origem em `tests/fixtures/README.md`, porte a mudança e rode as verificações.
 
 ## Testes manuais
 
 O CI não consegue trocar o tema de um desktop, então os leitores e observadores também são verificados à mão. Rode:
 
 ```bash
-cargo run -p oito2_settings --example print_settings --features watch
+cargo run -p oito2_ui_platform --example print_settings --features watch
 ```
 
 | SO | Mude com o exemplo rodando | Esperado |
@@ -71,7 +71,7 @@ cargo run -p oito2_settings --example print_settings --features watch
 | Linux (família GNOME) | Layout dos botões da janela, destaque, estilo claro/escuro, alto contraste | Um bloco `--- changed ---` por mudança, com os valores novos |
 | Linux (KDE, Xfce, COSMIC) | Botões da barra de título, destaque, esquema de cores | Igual |
 | Windows | Cor de destaque, modo do app (claro/escuro), tema de contraste | Igual |
-| macOS | Destaque, aparência, "Aumentar contraste" | O exemplo imprime os valores atuais; as mudanças só chegam dentro de um app que roda o run loop principal (veja [Como o oito2_rs funciona](concepts/how-oito2_rs-works.md)) |
+| macOS | Destaque, aparência, "Aumentar contraste" | O exemplo imprime os valores atuais; as mudanças só chegam dentro de um app que roda o run loop principal (veja [Como o OITO2 UI Platform funciona](concepts/how-oito2_ui_platform-works.md)) |
 
 ## Pull requests
 
@@ -87,8 +87,8 @@ Os dois crates compartilham a versão do workspace (`[workspace.package] version
 2. Crie a tag no commit e envie a tag:
 
    ```bash
-   git tag -a v0.1.0 -m "Release 0.1.0"
-   git push origin v0.1.0
+   git tag -a vX.Y.Z -m "Release X.Y.Z"
+   git push origin vX.Y.Z
    ```
 
 3. O workflow **Release** confere se a tag é igual à versão do workspace, publica no crates.io, por trusted publishing, os crates cuja versão ainda não está lá, e cria um rascunho de GitHub Release com as seções dos changelogs. Publique o rascunho depois de revisá-lo.
@@ -99,9 +99,9 @@ O trusted publishing só pode ser configurado para um crate que já existe no cr
 2. Publique em ordem de dependência, a partir do commit da versão:
 
    ```bash
-   cargo publish -p oito2_foundation --locked
-   cargo publish -p oito2_settings --locked
+   cargo publish -p oito2_ui_core --locked
+   cargo publish -p oito2_ui_platform --locked
    ```
 
-3. Revogue o token. Na página de cada crate no crates.io, adicione um trusted publisher (*Settings → Trusted Publishing*): owner `oito2`, repositório `oito2_rs`, workflow `release.yml`, ambiente `release`. O repositório no GitHub precisa de um ambiente `release`.
+3. Revogue o token. Na página de cada crate no crates.io, adicione um trusted publisher (*Settings → Trusted Publishing*): owner `oito2`, repositório `oito2_ui_platform`, workflow `release.yml`, ambiente `release`. O repositório no GitHub precisa de um ambiente `release`.
 4. Envie a tag como no passo 2 acima: o workflow encontra a versão já publicada, pula a publicação e cria o rascunho da versão.

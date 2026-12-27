@@ -4,11 +4,11 @@
 
 # Parity with oito2_ui
 
-oito2_ui exports the expected result of every rule case to `tools/parity/fixtures/foundation.json`. A copy lives in `crates/oito2_foundation/tests/fixtures/`, with the `manifest.json` of the same commit and a `README.md` recording that commit.
+oito2_ui exports the expected result of every rule case to `tools/parity/fixtures/foundation.json`. A copy lives in `crates/oito2_ui_core/tests/fixtures/`, with the `manifest.json` of the same commit and a `README.md` recording that commit.
 
 ## Tests
 
-`crates/oito2_foundation/tests/parity.rs` checks every section the Rust crates implement (`contrast` belongs to oito2_iced):
+`crates/oito2_ui_core/tests/parity.rs` checks every section the Rust crates implement (`contrast` belongs to oito2_ui_iced):
 
 | Section | Cases | Checked against |
 |---|---|---|
@@ -19,7 +19,7 @@ oito2_ui exports the expected result of every rule case to `tools/parity/fixture
 | `platforms` | 12 | the `Platform` flags |
 | `systemSettings` | 24 | `SystemSettings::fallback`, field by field and as JSON |
 
-The fixture covers `fallback` only. The composition rules are tested in `tests/compose.rs` with the cases of oito2_uikit's `compose.test.ts` and oito2_ui_settings' `settings_reader_test.dart`.
+The fixture covers `fallback` only. The composition rules are tested in `tests/compose.rs` with the cases of oito2_ui_svelte's `compose.test.ts` and oito2_ui_settings' `settings_reader_test.dart`.
 
 ## Workflow
 

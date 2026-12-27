@@ -29,6 +29,6 @@ body:
     attributes:
       label: Crate
       options:
-        - oito2_foundation
-        - oito2_settings
+        - oito2_ui_core
+        - oito2_ui_platform
         - Both

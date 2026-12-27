@@ -13,8 +13,8 @@
 | macOS | Supported | macOS 10.14 | — |
 
 - **Rust 1.90** or later. Inside a clone, `rustup` installs the 1.99.0 toolchain pinned in `rust-toolchain.toml`.
-- **`oito2_foundation`** needs nothing else on any system.
-- **`oito2_settings` on Linux** links GLib and GIO through `pkg-config`, so building needs their development files.
+- **`oito2_ui_core`** needs nothing else on any system.
+- **`oito2_ui_platform` on Linux** links GLib and GIO through `pkg-config`, so building needs their development files.
 
 ### Linux build dependencies
 
@@ -28,27 +28,31 @@ Windows and macOS need no system package.
 ## Adding the Crates
 
 ```bash
-# Readers, watcher and the re-exported foundation (oito2_settings::foundation)
-cargo add oito2_settings --features watch
+# Readers, watcher and the re-exported foundation (oito2_ui_platform::foundation)
+cargo add oito2_ui_platform@=0.8.0-alpha.1 --features watch
 
 # Only the pure rules
-cargo add oito2_foundation
+cargo add oito2_ui_core@=0.8.0-alpha.1
 ```
 
 Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-oito2_settings = { version = "0.2", features = ["watch"] }
+oito2_ui_platform = { version = "=0.8.0-alpha.1", features = ["watch"] }
 ```
+
+0.8.0 is in pre-release: the API may still change from one alpha to the next, so pin the exact version with `=`. Until 1.0.0 the minor version is the one of the [OITO2 UI](https://github.com/oito2/oito2_ui) specification the crates implement.
+
+These crates replace `oito2_foundation` (now `oito2_ui_core`) and `oito2_settings` (now `oito2_ui_platform`), published up to 0.2.0.
 
 ### Features
 
 | Crate | Feature | Default | Effect |
 |---|---|---|---|
-| `oito2_foundation` | `serde` | yes | JSON (de)serialization of every public type |
-| `oito2_settings` | `serde` | yes | JSON (de)serialization; enables `oito2_foundation/serde` |
-| `oito2_settings` | `watch` | no | `watch` and `SettingsWatcher` |
+| `oito2_ui_core` | `serde` | yes | JSON (de)serialization of every public type |
+| `oito2_ui_platform` | `serde` | yes | JSON (de)serialization; enables `oito2_ui_core/serde` |
+| `oito2_ui_platform` | `watch` | no | `watch` and `SettingsWatcher` |
 
 ### From Git
 
@@ -56,20 +60,20 @@ To follow the repository instead of a release:
 
 ```toml
 [dependencies]
-oito2_settings = { git = "https://github.com/oito2/oito2_rs", features = ["watch"] }
+oito2_ui_platform = { git = "https://github.com/oito2/oito2_ui_platform", features = ["watch"] }
 ```
 
 ## Building from Source
 
 ```bash
-git clone https://github.com/oito2/oito2_rs.git
-cd oito2_rs
+git clone https://github.com/oito2/oito2_ui_platform.git
+cd oito2_ui_platform
 cargo build --workspace --all-features
-cargo run -p oito2_settings --example print_settings --features watch
+cargo run -p oito2_ui_platform --example print_settings --features watch
 ```
 
 The example prints the raw values and the composed settings of the machine, then each change until you press Ctrl+C. On macOS it prints only the current values: changes are delivered through an application's main run loop, which a command-line example doesn't run.
 
 ## Uninstalling
 
-The crates install nothing on the system: remove them from `Cargo.toml` (`cargo remove oito2_settings`).
+The crates install nothing on the system: remove them from `Cargo.toml` (`cargo remove oito2_ui_platform`).

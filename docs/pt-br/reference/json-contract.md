@@ -58,7 +58,7 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
 }
 ```
 
-`colorScheme`, `xdgSessionType`, `systemReduceMotion`, `systemTextScaleFactor`, os valores numéricos de `gsettings` e os campos de `config` depois de `kdeColorScheme`, exceto `xfwmButtonLayout` e as flags de botões do COSMIC, são acréscimos do oito2_rs ao contrato original dos plugins.
+`colorScheme`, `xdgSessionType`, `systemReduceMotion`, `systemTextScaleFactor`, os valores numéricos de `gsettings` e os campos de `config` depois de `kdeColorScheme`, exceto `xfwmButtonLayout` e as flags de botões do COSMIC, são acréscimos do OITO2 UI Platform ao contrato original dos plugins.
 
 ## `SystemSettings`
 
@@ -77,7 +77,7 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
 }
 ```
 
-## `Error` (`oito2_settings`)
+## `Error` (`oito2_ui_platform`)
 
 Só serializado:
 

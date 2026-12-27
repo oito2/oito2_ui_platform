@@ -6,7 +6,7 @@
 
 The full documentation with every signature is on docs.rs (`cargo doc --open` in a clone). This page lists the public items.
 
-## `oito2_foundation`
+## `oito2_ui_core`
 
 | Item | Kind | Purpose |
 |---|---|---|
@@ -28,7 +28,7 @@ The full documentation with every signature is on docs.rs (`cargo doc --open` in
 | `raw::schemas`, `raw::files`, `raw::GSETTINGS_KEYS` | consts | The schemas, keys and files the readers use |
 | `SystemSettings` | struct | `{ platform, desktop_environment, window_control_style, window_button_layout, accent_color, color_scheme, high_contrast, reduce_motion, text_scale_factor, cursor_size }`; `fallback`, `compose` |
 
-## `oito2_settings`
+## `oito2_ui_platform`
 
 | Item | Kind | Purpose |
 |---|---|---|
@@ -37,18 +37,18 @@ The full documentation with every signature is on docs.rs (`cargo doc --open` in
 | `watch(on_change)` | fn (feature `watch`) | Starts a `SettingsWatcher`; `Error::Unsupported` outside Linux, Windows and macOS |
 | `SettingsWatcher` | struct (feature `watch`) | Reports changes until dropped; `Send + Sync` |
 | `Error`, `Result` | enum, alias | `Unsupported(String)`, `Internal(String)` |
-| `foundation` | re-export | The whole `oito2_foundation` crate |
-| `RawSettings`, `SystemSettings`, `Platform`, `ColorScheme`, `ConfigValues`, `SettingValue` | re-exports | From `oito2_foundation` |
+| `foundation` | re-export | The whole `oito2_ui_core` crate |
+| `RawSettings`, `SystemSettings`, `Platform`, `ColorScheme`, `ConfigValues`, `SettingValue` | re-exports | From `oito2_ui_core` |
 
 ## Non-Exhaustive Types
 
 These types are `#[non_exhaustive]`, so a later release can add a variant or a field without breaking code that uses them:
 
-- Enums: `OperatingSystem`, `DesktopEnvironment`, `WindowControlStyle`, `DecorationMode`, `AccentColor`, `SettingValue` and `oito2_settings::Error`. A `match` on them outside the crate needs a `_` arm.
+- Enums: `OperatingSystem`, `DesktopEnvironment`, `WindowControlStyle`, `DecorationMode`, `AccentColor`, `SettingValue` and `oito2_ui_platform::Error`. A `match` on them outside the crate needs a `_` arm.
 - Structs: `Platform`, `RawSettings`, `ConfigValues`, `SystemSettings`, `ParseDecorationModeError` and `InvalidPositionError`. Outside the crate they can't be built with a struct literal, `..Default::default()` included: start from a constructor (`Platform::new`, `RawSettings::default()`, `ConfigValues::default()`, `SystemSettings::fallback`) and set the public fields.
 
 ```rust
-use oito2_foundation::{DesktopEnvironment, OperatingSystem, Platform, SystemSettings};
+use oito2_ui_core::{DesktopEnvironment, OperatingSystem, Platform, SystemSettings};
 
 let mut settings = SystemSettings::fallback(
     Platform::new(OperatingSystem::Linux, false),
@@ -63,6 +63,6 @@ settings.high_contrast = true;
 
 | Crate | Feature | Default | Effect |
 |---|---|---|---|
-| `oito2_foundation` | `serde` | yes | `Serialize`/`Deserialize` for every public type |
-| `oito2_settings` | `serde` | yes | Enables `oito2_foundation/serde` and serializes `Error` |
-| `oito2_settings` | `watch` | no | `watch`, `SettingsWatcher` |
+| `oito2_ui_core` | `serde` | yes | `Serialize`/`Deserialize` for every public type |
+| `oito2_ui_platform` | `serde` | yes | Enables `oito2_ui_core/serde` and serializes `Error` |
+| `oito2_ui_platform` | `watch` | no | `watch`, `SettingsWatcher` |

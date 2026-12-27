@@ -1,7 +1,7 @@
 name: Parity
 
 # Checks that the parity fixture still matches oito2_ui, the source of truth of
-# the rules oito2_foundation implements: clones oito2_ui and compares its
+# the rules oito2_ui_core implements: clones oito2_ui and compares its
 # tools/parity/fixtures/foundation.json with the copy in this repository.
 # A failed run is the signal that oito2_ui moved: copy the new fixture (and
 # manifest.json), port the change and commit the new JSON.
@@ -33,9 +33,9 @@ jobs:
       - name: Fixture is unchanged
         run: |
           if ! cmp upstream/oito2_ui/tools/parity/fixtures/foundation.json \
-                   crates/oito2_foundation/tests/fixtures/foundation.json; then
+                   crates/oito2_ui_core/tests/fixtures/foundation.json; then
             echo "foundation.json changed in oito2_ui: copy the new fixture and port the change." >&2
-            diff -u crates/oito2_foundation/tests/fixtures/foundation.json \
+            diff -u crates/oito2_ui_core/tests/fixtures/foundation.json \
                     upstream/oito2_ui/tools/parity/fixtures/foundation.json || true
             exit 1
           fi

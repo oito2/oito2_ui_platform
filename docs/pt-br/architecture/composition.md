@@ -4,7 +4,7 @@
 
 # Regras de composição
 
-`SystemSettings::compose(&raw, platform)`, em `crates/oito2_foundation/src/system_settings.rs`, espelha o `Oito2SystemSettingsReader` do `oito2_ui_settings`. Os casos são testados em `crates/oito2_foundation/tests/compose.rs`.
+`SystemSettings::compose(&raw, platform)`, em `crates/oito2_ui_core/src/system_settings.rs`, espelha o `Oito2SystemSettingsReader` do `oito2_ui_settings`. Os casos são testados em `crates/oito2_ui_core/tests/compose.rs`.
 
 ## Ambiente de desktop
 

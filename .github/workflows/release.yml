@@ -68,7 +68,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           missing=""
-          for crate in oito2_foundation oito2_settings; do
+          for crate in oito2_ui_core oito2_ui_platform; do
             if out=$(cargo info "$crate@$version" --registry crates-io 2>&1 >/dev/null); then
               echo "$crate@$version is already on crates.io"
             elif echo "$out" | grep -q "could not find"; then
@@ -110,7 +110,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           {
-            echo "Crates: \`oito2_foundation = \"$version\"\` and \`oito2_settings = \"$version\"\` on crates.io."
+            echo "Crates: \`oito2_ui_core = \"$version\"\` and \`oito2_ui_platform = \"$version\"\` on crates.io."
             echo
             for dir in crates/*/; do
               name=$(basename "$dir")

@@ -12,8 +12,8 @@ Repasse os valores brutos para um webview, que os compõe com as regras TypeScri
 use tauri::{Emitter, Manager, Runtime, plugin::{Builder, TauriPlugin}};
 
 #[tauri::command]
-async fn read_settings() -> oito2_settings::RawSettings {
-    tauri::async_runtime::spawn_blocking(oito2_settings::read_raw_settings)
+async fn read_settings() -> oito2_ui_platform::RawSettings {
+    tauri::async_runtime::spawn_blocking(oito2_ui_platform::read_raw_settings)
         .await
         .unwrap_or_default()
 }
@@ -23,7 +23,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
         .invoke_handler(tauri::generate_handler![read_settings])
         .setup(|app, _api| {
             let handle = app.clone();
-            let watcher = oito2_settings::watch(move |raw| {
+            let watcher = oito2_ui_platform::watch(move |raw| {
                 let _ = handle.emit("oito2-settings://changed", raw);
             })?;
             // The watcher reports while the app holds it.
@@ -40,11 +40,11 @@ Qualquer loop de eventos pode receber as mudanças por um canal; o callback roda
 
 ```rust,no_run
 use std::sync::mpsc;
-use oito2_settings::{Platform, SystemSettings};
+use oito2_ui_platform::{Platform, SystemSettings};
 
-fn main() -> Result<(), oito2_settings::Error> {
+fn main() -> Result<(), oito2_ui_platform::Error> {
     let (sender, receiver) = mpsc::channel();
-    let _watcher = oito2_settings::watch(move |raw| {
+    let _watcher = oito2_ui_platform::watch(move |raw| {
         let _ = sender.send(SystemSettings::compose(raw, Platform::current()));
     })?;
 
@@ -61,7 +61,7 @@ Num toolkit gráfico, troque o `recv` bloqueante pelo mecanismo de despertar do 
 ## Compor JSON vindo de outro lugar
 
 ```rust
-use oito2_foundation::{Platform, RawSettings, SystemSettings};
+use oito2_ui_core::{Platform, RawSettings, SystemSettings};
 
 fn main() -> Result<(), serde_json::Error> {
     let raw: RawSettings = serde_json::from_str(r#"{ "xdgCurrentDesktop": "KDE" }"#)?;
@@ -76,7 +76,7 @@ Campos ausentes recebem os valores padrão, então o JSON de leitores mais antig
 ## Decorações da janela
 
 ```rust
-use oito2_foundation::{DecorationMode, window_menu};
+use oito2_ui_core::{DecorationMode, window_menu};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mode: DecorationMode = "gtk-headerless".parse()?;

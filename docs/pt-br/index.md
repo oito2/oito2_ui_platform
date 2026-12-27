@@ -1,8 +1,8 @@
-# Documentação do oito2_rs
+# Documentação do OITO2 UI Platform
 
 🌐 [English](../en/index.md) | **Português** | 🏠 [Voltar ao README](leiame.md)
 
-O oito2_rs guarda as regras de plataforma compartilhadas pelo lado Rust do oito2: `oito2_foundation` (tipos e regras puros) e `oito2_settings` (leitores e observadores das configurações do sistema no Linux, Windows e macOS). Estas páginas explicam como usar os crates, como funcionam e como são construídos.
+O OITO2 UI Platform guarda as regras de plataforma compartilhadas pelo lado Rust do oito2: `oito2_ui_core` (tipos e regras puros) e `oito2_ui_platform` (leitores e observadores das configurações do sistema no Linux, Windows e macOS). Estas páginas explicam como usar os crates, como funcionam e como são construídos.
 
 ## 🚀 Primeiros passos
 
@@ -11,8 +11,8 @@ O oito2_rs guarda as regras de plataforma compartilhadas pelo lado Rust do oito2
 
 ## 🧠 Conceitos
 
-- [Por que o oito2_rs](concepts/why-oito2_rs.md) — o problema que os crates resolvem e para quem são.
-- [Como o oito2_rs funciona](concepts/how-oito2_rs-works.md) — dos armazenamentos do sistema ao `SystemSettings`.
+- [Por que o OITO2 UI Platform](concepts/why-oito2_ui_platform.md) — o problema que os crates resolvem e para quem são.
+- [Como o OITO2 UI Platform funciona](concepts/how-oito2_ui_platform-works.md) — dos armazenamentos do sistema ao `SystemSettings`.
 - [Arquitetura](concepts/architecture.md) — fluxo de dados, organização, dependências e decisões de projeto.
 - [Glossário](concepts/glossary.md) — os termos usados nestas páginas.
 

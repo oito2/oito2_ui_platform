@@ -5,21 +5,21 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report! Security problems must not be reported here: follow the [Security Policy](https://github.com/oito2/oito2_rs/security/policy).
+        Thanks for the report! Security problems must not be reported here: follow the [Security Policy](https://github.com/oito2/oito2_ui_platform/security/policy).
   - type: dropdown
     id: crate
     attributes:
       label: Crate
       options:
-        - oito2_foundation
-        - oito2_settings
+        - oito2_ui_core
+        - oito2_ui_platform
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Version
-      placeholder: e.g. 0.1.0
+      placeholder: e.g. 0.8.0-alpha.1
     validations:
       required: true
   - type: textarea
@@ -48,5 +48,5 @@ body:
     id: output
     attributes:
       label: Output of print_settings
-      description: Run `cargo run -p oito2_settings --example print_settings` from a clone and paste the output.
+      description: Run `cargo run -p oito2_ui_platform --example print_settings` from a clone and paste the output.
       render: text

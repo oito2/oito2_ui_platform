@@ -4,13 +4,13 @@
 
 # Observadores
 
-`watch(on_change)` (feature `watch`) devolve um `SettingsWatcher` criado por `SettingsWatcher::start` em `crates/oito2_settings/src/watcher.rs`, com uma parte por plataforma em `{linux,windows,macos}/watch.rs`.
+`watch(on_change)` (feature `watch`) devolve um `SettingsWatcher` criado por `SettingsWatcher::start` em `crates/oito2_ui_platform/src/watcher.rs`, com uma parte por plataforma em `{linux,windows,macos}/watch.rs`.
 
 ## Início
 
 1. As configurações são lidas uma vez, de forma síncrona, como referência.
-2. A **thread emissora** (`oito2-settings-emit`) começa.
-3. A **thread da plataforma** (`oito2-settings-watch`) começa e anexa as fontes; `watch` só retorna depois que ela avisa que estão anexadas, então nenhuma mudança logo depois do retorno se perde.
+2. A **thread emissora** (`oito2-platform-emit`) começa.
+3. A **thread da plataforma** (`oito2-platform-watch`) começa e anexa as fontes; `watch` só retorna depois que ela avisa que estão anexadas, então nenhuma mudança logo depois do retorno se perde.
 
 ## Eventos de mudança
 

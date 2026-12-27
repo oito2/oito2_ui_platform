@@ -58,7 +58,7 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
 }
 ```
 
-`colorScheme`, `xdgSessionType`, `systemReduceMotion`, `systemTextScaleFactor`, the numeric `gsettings` values and the `config` fields after `kdeColorScheme` other than `xfwmButtonLayout` and the COSMIC button flags are additions of oito2_rs to the plugins' original contract.
+`colorScheme`, `xdgSessionType`, `systemReduceMotion`, `systemTextScaleFactor`, the numeric `gsettings` values and the `config` fields after `kdeColorScheme` other than `xfwmButtonLayout` and the COSMIC button flags are additions of OITO2 UI Platform to the plugins' original contract.
 
 ## `SystemSettings`
 
@@ -77,7 +77,7 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
 }
 ```
 
-## `Error` (`oito2_settings`)
+## `Error` (`oito2_ui_platform`)
 
 Serialized only:
 
