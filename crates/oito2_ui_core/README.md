@@ -1,4 +1,4 @@
-![OITO2 UI Platform by OITO2 Labs — Platform rules shared by the oito2 user interfaces, in Rust](https://raw.githubusercontent.com/oito2/oito2_ui_platform/main/docs/img/github-header-light.png)
+![OITO2 UI Platform by OITO2 Labs — Platform rules shared by the OITO2 UI SDKs, in Rust](https://raw.githubusercontent.com/oito2/oito2_ui_platform/main/docs/img/github-header-light.png)
 
 # oito2_ui_core
 

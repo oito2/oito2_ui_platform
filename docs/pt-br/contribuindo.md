@@ -91,7 +91,7 @@ Informe um problema de segurança em particular, como descreve a [Política de S
 
 ## Publicação de versões
 
-Os dois crates compartilham a versão do workspace (`[workspace.package] version` no `Cargo.toml`). Enquanto uma versão está em pré-lançamento (`X.Y.Z-alpha.N`), o `oito2_ui_platform` depende da versão exata do `oito2_ui_core`. Só os mantenedores criam tags `v*`.
+Os dois crates compartilham a versão do workspace (`[workspace.package] version` no `Cargo.toml`). Enquanto uma versão está em pré-lançamento (`X.Y.Z-alpha.N`), o `oito2_ui_platform` depende da versão exata do `oito2_ui_core`. Só os administradores do repositório podem criar, mover ou apagar tags `v*`, e uma versão publicada é imutável: nem os arquivos nem a tag dela podem mudar, então uma versão com problema é corrigida com uma versão nova.
 
 1. Defina a nova versão no `Cargo.toml` (`[workspace.package]` e a entrada `oito2_ui_core` de `[workspace.dependencies]`), rode `cargo check --workspace` para atualizar o `Cargo.lock`, troque a versão nos READMEs e em `docs/`, mova a seção `[Unreleased]` de cada `CHANGELOG.md` para a versão com a data e faça o commit na `main`.
 2. Crie a tag no commit e envie a tag:
@@ -101,7 +101,7 @@ Os dois crates compartilham a versão do workspace (`[workspace.package] version
    git push origin vX.Y.Z
    ```
 
-3. O workflow **Release** confere se a tag é igual à versão do workspace e se o commit dela está na `main`, publica no crates.io, por trusted publishing, os crates cuja versão ainda não está lá, e cria um rascunho de GitHub Release com as seções dos changelogs, marcado como pré-lançamento em uma versão `X.Y.Z-alpha.N`. Publique o rascunho depois de revisá-lo.
+3. O workflow **Release** confere se a tag é igual à versão do workspace e se o commit dela está na `main`, publica no crates.io, por trusted publishing, os crates cuja versão ainda não está lá, depois que um mantenedor aprova o ambiente `release`, e cria um rascunho de GitHub Release com as seções dos changelogs, marcado como pré-lançamento em uma versão `X.Y.Z-alpha.N`. Publique o rascunho depois de revisá-lo.
 
 O trusted publishing só pode ser configurado para um crate que já existe no crates.io, então a primeira versão de um crate novo é publicada à mão, antes do envio da tag:
 

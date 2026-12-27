@@ -33,10 +33,10 @@
 
 #![deny(missing_docs)]
 #![doc(
-    html_logo_url = "https://raw.githubusercontent.com/oito2/oito2_ui_platform/main/docs/img/icon-oito2_rs-256.png"
+    html_logo_url = "https://raw.githubusercontent.com/oito2/oito2_ui_platform/main/docs/img/icon-oito2_ui_platform-256.png"
 )]
 #![doc(
-    html_favicon_url = "https://raw.githubusercontent.com/oito2/oito2_ui_platform/main/docs/img/icon-oito2_rs-32.png"
+    html_favicon_url = "https://raw.githubusercontent.com/oito2/oito2_ui_platform/main/docs/img/icon-oito2_ui_platform-32.png"
 )]
 
 mod color;

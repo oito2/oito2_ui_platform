@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/github-header-dark.svg">
-  <img alt="OITO2 UI Platform by OITO2 Labs — Platform rules shared by the oito2 user interfaces, in Rust" src="docs/img/github-header-light.svg" width="100%">
+  <img alt="OITO2 UI Platform by OITO2 Labs — Platform rules shared by the OITO2 UI SDKs, in Rust" src="docs/img/github-header-light.svg" width="100%">
 </picture>
 
 # OITO2 UI Platform

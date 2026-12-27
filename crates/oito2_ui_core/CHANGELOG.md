@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0-alpha.1] - 2026-12-27
+
 ### Added
 
 - `DecorationMode` (`Auto`, `ClientSide`, `ServerSide`) and `DecorationMode::resolve`, which gives the `Decoration` (`ClientSide` or `ServerSide`) of a window by platform and Linux desktop.
@@ -68,7 +70,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SystemSettings` with `fallback` and `compose`, the rules of `oito2_ui_settings` including the color scheme fallback per desktop.
 - Parity test against `tests/fixtures/foundation.json` and the composition cases of `oito2_uikit` and `oito2_ui_settings`.
 
-[Unreleased]: https://github.com/oito2/oito2_ui_platform/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/oito2/oito2_ui_platform/compare/v0.8.0-alpha.1...HEAD
+[0.8.0-alpha.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.2.0...v0.8.0-alpha.1
 [0.2.0]: https://github.com/oito2/oito2_ui_platform/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/oito2/oito2_ui_platform/releases/tag/v0.1.0
