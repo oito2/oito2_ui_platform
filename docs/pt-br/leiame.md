@@ -34,9 +34,10 @@ Dois crates, publicados juntos com uma única versão:
 Principais recursos:
 
 - **Detecção do desktop** — GNOME, KDE Plasma, Xfce, Budgie, COSMIC, Cinnamon, MATE, LXQt, Pantheon e Unity, a partir de `XDG_CURRENT_DESKTOP` e `DESKTOP_SESSION`.
-- **Controles da janela** — o layout dos botões de cada desktop (`button-layout`, `kwinrc`, `xfwm4.xml`, flags do COSMIC) e o estilo em que desenhá-los.
-- **Configurações do sistema** — cor de destaque, alto contraste, esquema claro ou escuro, movimento reduzido, escala de texto e tamanho do cursor, com os fallbacks por desktop do oito2_ui.
-- **Mudanças ao vivo** — `watch` informa cada mudança a partir de uma thread em segundo plano, sem exigir loop principal no Linux.
+- **Controles da janela** — o layout dos botões de cada desktop (`button-layout`, `kwinrc`, `xfwm4.xml`, flags do COSMIC), o estilo em que desenhá-los e se é o app ou o sistema que desenha a barra de título.
+- **Configurações do sistema** — cor de destaque, alto contraste, esquema claro ou escuro, movimento reduzido, escala de texto e tamanho do cursor, mais o arredondamento dos cantos e a densidade do COSMIC, com os fallbacks por desktop do OITO2 UI.
+- **Contraste de cores** — a razão de contraste entre duas cores, a cor do texto para um fundo e o ajuste de uma cor até atingir uma razão.
+- **Mudanças ao vivo** — `watch` informa as configurações atuais e cada mudança a partir de uma thread em segundo plano, sem exigir loop principal no Linux.
 - **O mesmo JSON dos plugins** — a saída `serde` é idêntica à que os plugins Tauri do oito2_ui_svelte enviam ao webview.
 
 ## Pré-requisitos e instalação rápida
@@ -81,9 +82,10 @@ Veja [Instalação](getting-started/installation.md) para todas as opções.
 - [Índice da documentação](index.md)
 - [Início rápido](getting-started/quickstart.md)
 - [Como o OITO2 UI Platform funciona](concepts/how-oito2_ui_platform-works.md)
+- [Migração do `oito2_foundation` e do `oito2_settings`](guides/migration.md)
 - [Referência da API](reference/api.md) e a API completa no docs.rs
 - [Como contribuir](contribuindo.md) · [Código de Conduta](codigo-de-conduta.md) · [Política de Segurança](seguranca.md)
 
 ## Licença
 
-GPL-3.0 — veja [LICENSE](../../LICENSE).
+Código: GPL-3.0 — veja [LICENSE](../../LICENSE). Documentação: CC BY-SA 4.0 — veja [LICENSE-DOCS](../../LICENSE-DOCS).

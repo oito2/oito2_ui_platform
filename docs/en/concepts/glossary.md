@@ -11,7 +11,7 @@
 | **Color scheme** | The light or dark preference of the system: `ColorScheme::Light`, `ColorScheme::Dark`, or `None` when the system states no preference. |
 | **Compose** | `SystemSettings::compose`: turning a `RawSettings` into the `SystemSettings` of a platform. |
 | **Debounce** | Waiting until changes stop arriving (150 ms) before reading again, so a burst of changes produces one callback. |
-| **Decoration mode** | How a window frame is drawn: `native`, `undecorated` or `gtk-headerless`. |
+| **Decoration mode** | Who draws the title bar: the app (`ClientSide`), the system (`ServerSide`) or the choice of the platform and desktop (`Auto`). |
 | **Desktop environment** | The Linux desktop the session runs (GNOME, KDE Plasma, Xfce, ...), detected from `XDG_CURRENT_DESKTOP` and `DESKTOP_SESSION`. |
 | **Emitter** | The watcher thread that debounces, reads, deduplicates and calls the callback. |
 | **Fallback** | `SystemSettings::fallback`: the settings of a platform with nothing read. |
@@ -20,5 +20,6 @@
 | **Conformance vectors** | JSON files of the OITO2 UI specification with the expected result of every rule case. |
 | **Raw settings** | `RawSettings`: the values as the system stores them, before any rule. |
 | **Settings portal** | `org.freedesktop.portal.Settings`, the XDG desktop portal interface that exposes `org.freedesktop.appearance` keys over D-Bus. |
-| **System settings** | `SystemSettings`: what an app follows — platform, desktop, control style, button layout, accent, color scheme, high contrast, reduced motion, text scale factor, cursor size. |
+| **System settings** | `SystemSettings`: what an app follows — platform, desktop, control style, button layout, accent, color scheme, high contrast, reduced motion, text scale factor, cursor size, roundness, density. |
 | **Window control style** | The visual family of the window buttons: `gnome`, `breeze`, `xfwm`, `cosmic`, `windows`, `macos` or `none`. |
+| **Window frame** | How the frame of a Tauri window is set up: `native`, `undecorated` or `gtk-headerless` (`WindowFrame`). |

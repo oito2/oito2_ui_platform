@@ -25,6 +25,7 @@ OITO2 UI Platform holds the platform rules shared by the Rust side of oito2: `oi
 
 ## 📖 Guides
 
+- [Migration](guides/migration.md) — from `oito2_foundation` and `oito2_settings` to these crates.
 - [Integration examples](guides/workflows/examples.md) — a Tauri plugin, an event loop channel, JSON for a webview.
 
 ## 📚 Reference

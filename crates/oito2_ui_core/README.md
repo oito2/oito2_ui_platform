@@ -4,7 +4,7 @@
 
 Pure platform rules shared by the oito2 user interfaces: desktop environment detection, window button layout, window control style, window decoration, the composition of system settings and color contrast. No I/O and no system dependency.
 
-Part of [OITO2 UI Platform](https://github.com/oito2/oito2_ui_platform). It implements the platform, window and contrast rules of the [OITO2 UI specification](https://github.com/oito2/oito2_ui/tree/main/spec) 0.8 and is tested against its conformance vectors. This crate replaces `oito2_foundation`.
+Part of [OITO2 UI Platform](https://github.com/oito2/oito2_ui_platform). It implements the platform, window and contrast rules of the [OITO2 UI specification](https://github.com/oito2/oito2_ui/tree/main/spec) 0.8 and is tested against its conformance vectors. This crate replaces `oito2_foundation`: see the [migration guide](https://github.com/oito2/oito2_ui_platform/blob/main/docs/en/guides/migration.md).
 
 ## Usage
 

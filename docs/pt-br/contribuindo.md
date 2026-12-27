@@ -85,12 +85,15 @@ cargo run -p oito2_ui_platform --example print_settings --features watch
 - Um assunto por pull request, com testes para o comportamento alterado.
 - Atualize o `CHANGELOG.md` do crate em `[Unreleased]` para mudanças visíveis ao usuário, e a documentação em inglês e português.
 - Preencha o modelo de pull request.
+- O código é contribuído sob a GPL-3.0-or-later ([LICENSE](../../LICENSE)) e a documentação sob a CC BY-SA 4.0 ([LICENSE-DOCS](../../LICENSE-DOCS)).
+
+Informe um problema de segurança em particular, como descreve a [Política de Segurança](seguranca.md), nunca em uma issue ou pull request.
 
 ## Publicação de versões
 
-Os dois crates compartilham a versão do workspace (`[workspace.package] version` no `Cargo.toml`).
+Os dois crates compartilham a versão do workspace (`[workspace.package] version` no `Cargo.toml`). Enquanto uma versão está em pré-lançamento (`X.Y.Z-alpha.N`), o `oito2_ui_platform` depende da versão exata do `oito2_ui_core`. Só os mantenedores criam tags `v*`.
 
-1. Defina a nova versão no `Cargo.toml`, mova a seção `[Unreleased]` de cada `CHANGELOG.md` para a versão com a data e faça o commit.
+1. Defina a nova versão no `Cargo.toml` (`[workspace.package]` e a entrada `oito2_ui_core` de `[workspace.dependencies]`), rode `cargo check --workspace` para atualizar o `Cargo.lock`, troque a versão nos READMEs e em `docs/`, mova a seção `[Unreleased]` de cada `CHANGELOG.md` para a versão com a data e faça o commit na `main`.
 2. Crie a tag no commit e envie a tag:
 
    ```bash
@@ -98,7 +101,7 @@ Os dois crates compartilham a versão do workspace (`[workspace.package] version
    git push origin vX.Y.Z
    ```
 
-3. O workflow **Release** confere se a tag é igual à versão do workspace, publica no crates.io, por trusted publishing, os crates cuja versão ainda não está lá, e cria um rascunho de GitHub Release com as seções dos changelogs. Publique o rascunho depois de revisá-lo.
+3. O workflow **Release** confere se a tag é igual à versão do workspace e se o commit dela está na `main`, publica no crates.io, por trusted publishing, os crates cuja versão ainda não está lá, e cria um rascunho de GitHub Release com as seções dos changelogs, marcado como pré-lançamento em uma versão `X.Y.Z-alpha.N`. Publique o rascunho depois de revisá-lo.
 
 O trusted publishing só pode ser configurado para um crate que já existe no crates.io, então a primeira versão de um crate novo é publicada à mão, antes do envio da tag:
 

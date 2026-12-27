@@ -11,7 +11,7 @@
 | **Esquema de cores** | A preferência clara ou escura do sistema: `ColorScheme::Light`, `ColorScheme::Dark`, ou `None` quando o sistema não declara preferência. |
 | **Compor** | `SystemSettings::compose`: transformar um `RawSettings` no `SystemSettings` de uma plataforma. |
 | **Debounce** | Esperar as mudanças pararem de chegar (150 ms) antes de ler de novo, para que uma rajada gere um único callback. |
-| **Modo de decoração** | Como a moldura de uma janela é desenhada: `native`, `undecorated` ou `gtk-headerless`. |
+| **Modo de decoração** | Quem desenha a barra de título: o app (`ClientSide`), o sistema (`ServerSide`) ou a escolha da plataforma e do desktop (`Auto`). |
 | **Ambiente de desktop** | O desktop Linux da sessão (GNOME, KDE Plasma, Xfce, ...), detectado por `XDG_CURRENT_DESKTOP` e `DESKTOP_SESSION`. |
 | **Emissor** | A thread do observador que faz o debounce, lê, deduplica e chama o callback. |
 | **Fallback** | `SystemSettings::fallback`: as configurações de uma plataforma sem nada lido. |
@@ -20,5 +20,6 @@
 | **Vetores de conformidade** | Arquivos JSON da especificação do OITO2 UI com o resultado esperado de cada caso das regras. |
 | **Configurações brutas** | `RawSettings`: os valores como o sistema os guarda, antes de qualquer regra. |
 | **Portal de configurações** | `org.freedesktop.portal.Settings`, a interface do XDG desktop portal que expõe as chaves `org.freedesktop.appearance` via D-Bus. |
-| **Configurações do sistema** | `SystemSettings`: o que um app segue — plataforma, desktop, estilo dos controles, layout dos botões, destaque, esquema de cores, alto contraste, movimento reduzido, escala de texto, tamanho do cursor. |
+| **Configurações do sistema** | `SystemSettings`: o que um app segue — plataforma, desktop, estilo dos controles, layout dos botões, destaque, esquema de cores, alto contraste, movimento reduzido, escala de texto, tamanho do cursor, arredondamento, densidade. |
 | **Estilo dos controles da janela** | A família visual dos botões da janela: `gnome`, `breeze`, `xfwm`, `cosmic`, `windows`, `macos` ou `none`. |
+| **Moldura da janela** | Como a moldura de uma janela Tauri é configurada: `native`, `undecorated` ou `gtk-headerless` (`WindowFrame`). |

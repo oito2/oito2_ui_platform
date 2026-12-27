@@ -1,10 +1,12 @@
 name: Release
 
-# Runs on a vX.Y.Z tag:
-#   1. checks that the workspace version equals the tag;
+# Runs on a vX.Y.Z tag, or vX.Y.Z-alpha.N for a pre-release:
+#   1. checks that the workspace version equals the tag and that the tagged
+#      commit is on main;
 #   2. publishes, in dependency order, the crates whose version is not on
 #      crates.io yet, through trusted publishing (OIDC);
-#   3. creates a draft GitHub Release with the changelog sections of the version.
+#   3. creates a draft GitHub Release with the changelog sections of the
+#      version, marked as a pre-release when the version is one.
 #
 # Trusted publishing only works for crates that already exist on crates.io, so
 # the first version of each crate is published by hand before its tag is
@@ -32,6 +34,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "The commit of $GITHUB_REF_NAME is not on main" >&2
+            exit 1
+          fi
       - name: Workspace version equals the tag
         run: |
           version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
@@ -57,7 +66,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libglib2.0-dev
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # Lists, in dependency order, the crates whose version is not on
       # crates.io. Only "could not find" means "not published yet"; any other
       # error (network, registry) fails the job. Runs outside the workspace so
@@ -106,17 +114,22 @@ jobs:
         with:
           persist-credentials: false
       # The notes concatenate the version's section of every crate's CHANGELOG.
+      # A pre-release is depended on by its exact version.
       - name: Write the release notes
         run: |
           version="${GITHUB_REF_NAME#v}"
+          case "$version" in
+            *-*) requirement="=$version" ;;
+            *) requirement="$version" ;;
+          esac
           {
-            echo "Crates: \`oito2_ui_core = \"$version\"\` and \`oito2_ui_platform = \"$version\"\` on crates.io."
+            echo "Crates: \`oito2_ui_core = \"$requirement\"\` and \`oito2_ui_platform = \"$requirement\"\` on crates.io."
             echo
             for dir in crates/*/; do
               name=$(basename "$dir")
               if [ ! -f "${dir}CHANGELOG.md" ]; then continue; fi
               section=$(awk -v v="$version" '
-                $0 ~ "^## \\[" v "\\]" { found = 1; next }
+                index($0, "## [" v "]") == 1 { found = 1; next }
                 found && /^## / { exit }
                 found && /^\[[^]]+\]: / { exit }
                 found { print }
@@ -133,8 +146,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          flags=(--draft --verify-tag)
+          case "$GITHUB_REF_NAME" in
+            *-*) flags+=(--prerelease) ;;
+          esac
           gh release create "$GITHUB_REF_NAME" \
             --repo "$GITHUB_REPOSITORY" \
-            --draft --verify-tag \
+            "${flags[@]}" \
             --title "$GITHUB_REF_NAME" \
             --notes-file "$RUNNER_TEMP/notes.md"

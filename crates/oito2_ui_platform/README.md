@@ -4,7 +4,7 @@
 
 Reads and watches the desktop settings the oito2 user interfaces follow: window button layout, accent color, high contrast, light or dark scheme, reduced motion, text scale, cursor size, corner roundness and density, on Linux, Windows and macOS.
 
-Part of [OITO2 UI Platform](https://github.com/oito2/oito2_ui_platform). The values are composed with the rules of [`oito2_ui_core`](https://crates.io/crates/oito2_ui_core), re-exported as `oito2_ui_platform::foundation`. This crate replaces `oito2_settings`.
+Part of [OITO2 UI Platform](https://github.com/oito2/oito2_ui_platform). The values are composed with the rules of [`oito2_ui_core`](https://crates.io/crates/oito2_ui_core), re-exported as `oito2_ui_platform::foundation`. This crate replaces `oito2_settings`: see the [migration guide](https://github.com/oito2/oito2_ui_platform/blob/main/docs/en/guides/migration.md).
 
 ## Usage
 

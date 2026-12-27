@@ -25,6 +25,7 @@ O OITO2 UI Platform guarda as regras de plataforma compartilhadas pelo lado Rust
 
 ## 📖 Guias
 
+- [Migração](guides/migration.md) — do `oito2_foundation` e do `oito2_settings` para estes crates.
 - [Exemplos de integração](guides/workflows/examples.md) — um plugin Tauri, um canal para um loop de eventos, JSON para um webview.
 
 ## 📚 Referência

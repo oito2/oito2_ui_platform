@@ -44,13 +44,13 @@ oito2_ui_platform = { version = "=0.8.0-alpha.1", features = ["watch"] }
 
 0.8.0 is in pre-release: the API may still change from one alpha to the next, so pin the exact version with `=`. Until 1.0.0 the minor version is the one of the [OITO2 UI](https://github.com/oito2/oito2_ui) specification the crates implement.
 
-These crates replace `oito2_foundation` (now `oito2_ui_core`) and `oito2_settings` (now `oito2_ui_platform`), published up to 0.2.0.
+These crates replace `oito2_foundation` (now `oito2_ui_core`) and `oito2_settings` (now `oito2_ui_platform`), published up to 0.2.0: see [Migration](../guides/migration.md).
 
 ### Features
 
 | Crate | Feature | Default | Effect |
 |---|---|---|---|
-| `oito2_ui_core` | `serde` | yes | JSON (de)serialization of every public type |
+| `oito2_ui_core` | `serde` | yes | JSON (de)serialization of the settings types (`Color` has none) |
 | `oito2_ui_platform` | `serde` | yes | JSON (de)serialization; enables `oito2_ui_core/serde` |
 | `oito2_ui_platform` | `watch` | no | `watch` and `SettingsWatcher` |
 

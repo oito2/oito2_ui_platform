@@ -4,7 +4,7 @@
 
 # Composition Rules
 
-`SystemSettings::compose(&raw, platform)` in `crates/oito2_ui_core/src/system_settings.rs` mirrors `Oito2SystemSettingsReader` of `oito2_ui_settings`. Its cases are tested in `crates/oito2_ui_core/tests/compose.rs`.
+`SystemSettings::compose(&raw, platform)` in `crates/oito2_ui_core/src/system_settings.rs` applies the system settings rules of the [OITO2 UI specification](https://github.com/oito2/oito2_ui/tree/main/spec). Its cases are tested in `crates/oito2_ui_core/tests/compose.rs`.
 
 ## Desktop Environment
 

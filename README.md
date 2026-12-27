@@ -34,8 +34,9 @@ Two crates, released together with one version:
 Main features:
 
 - **Desktop detection** — GNOME, KDE Plasma, Xfce, Budgie, COSMIC, Cinnamon, MATE, LXQt, Pantheon and Unity, from `XDG_CURRENT_DESKTOP` and `DESKTOP_SESSION`.
-- **Window controls** — the button layout of each desktop (`button-layout`, `kwinrc`, `xfwm4.xml`, COSMIC flags) and the style to draw them in.
-- **System settings** — accent color, high contrast, light or dark scheme, reduced motion, text scale and cursor size, with the per-desktop fallbacks of OITO2 UI.
+- **Window controls** — the button layout of each desktop (`button-layout`, `kwinrc`, `xfwm4.xml`, COSMIC flags), the style to draw them in and whether the app or the system draws the title bar.
+- **System settings** — accent color, high contrast, light or dark scheme, reduced motion, text scale and cursor size, plus the corner roundness and density of COSMIC, with the per-desktop fallbacks of OITO2 UI.
+- **Color contrast** — the contrast ratio of two colors, the text color for a background and the adjustment of a color until it reaches a ratio.
 - **Live changes** — `watch` reports the current settings and every change from a background thread, with no main loop required on Linux.
 - **Same JSON as the plugins** — `serde` output identical to what the oito2_ui_svelte Tauri plugins send to their webview.
 
@@ -81,9 +82,10 @@ See [Installation](docs/en/getting-started/installation.md) for every option.
 - [Documentation index](docs/en/index.md)
 - [Quickstart](docs/en/getting-started/quickstart.md)
 - [How OITO2 UI Platform works](docs/en/concepts/how-oito2_ui_platform-works.md)
+- [Migrating from `oito2_foundation` and `oito2_settings`](docs/en/guides/migration.md)
 - [API reference](docs/en/reference/api.md) and the full API on docs.rs
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)
 
 ## License
 
-GPL-3.0 — see [LICENSE](LICENSE).
+Code: GPL-3.0 — see [LICENSE](LICENSE). Documentation: CC BY-SA 4.0 — see [LICENSE-DOCS](LICENSE-DOCS).

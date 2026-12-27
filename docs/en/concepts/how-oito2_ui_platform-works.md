@@ -14,7 +14,7 @@ system stores ──read──▶ RawSettings ──compose(platform)──▶ S
 
 A reader collects the values as the system stores them, without deciding anything:
 
-- **Linux** — `XDG_CURRENT_DESKTOP` and `DESKTOP_SESSION`; the GSettings keys of the GNOME, Cinnamon and MATE schemas; `kwinrc`, `kdeglobals`, `xfwm4.xml` and the COSMIC settings files under `XDG_CONFIG_HOME`; the `accent-color`, `contrast` and `color-scheme` keys of the settings portal.
+- **Linux** — `XDG_CURRENT_DESKTOP`, `DESKTOP_SESSION` and `XDG_SESSION_TYPE`; the GSettings keys of the GNOME, Cinnamon and MATE schemas; the KDE, Xfce, COSMIC and LXQt settings files under `XDG_CONFIG_HOME`; the `accent-color`, `contrast`, `color-scheme` and `reduced-motion` keys of the settings portal.
 - **Windows** — the accent and background colors, the animations switch and the text scale factor of `UISettings`, and the high-contrast flag of `AccessibilitySettings`.
 - **macOS** — `NSColor.controlAccentColor`, the "Increase contrast" and "Reduce motion" preferences and the `AppleInterfaceStyle` user default.
 
@@ -28,6 +28,7 @@ The result is a `RawSettings`. See [Settings sources](../reference/settings-sour
 2. The window control style follows the platform and the desktop (Breeze on KDE, Xfwm on Xfce, COSMIC on COSMIC, GNOME on the other Linux desktops, Windows and macOS styles on those systems, none on the web and on touch systems).
 3. The button layout comes from the desktop's own store, or the style's default.
 4. The accent and color scheme come from the settings portal first, then from the desktop's store; high contrast comes from the system value or the desktop's store. Each desktop has its own fallbacks.
+5. Reduced motion, the text scale factor and the cursor size come from the desktop's store or the system value; the roundness and the density come from COSMIC alone.
 
 `SystemSettings::fallback(platform, desktop)` gives the same result with nothing read. See [Composition rules](../architecture/composition.md).
 

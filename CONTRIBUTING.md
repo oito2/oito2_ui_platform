@@ -85,12 +85,15 @@ cargo run -p oito2_ui_platform --example print_settings --features watch
 - One topic per pull request, with tests for the behavior it changes.
 - Update the crate's `CHANGELOG.md` under `[Unreleased]` for user-visible changes, and the documentation in English and Portuguese.
 - Fill in the pull request template.
+- Code is contributed under GPL-3.0-or-later ([LICENSE](LICENSE)) and documentation under CC BY-SA 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
+
+Report a security problem privately, as the [Security Policy](SECURITY.md) describes, never in an issue or pull request.
 
 ## Releases
 
-Both crates share the workspace version (`[workspace.package] version` in `Cargo.toml`).
+Both crates share the workspace version (`[workspace.package] version` in `Cargo.toml`). While a version is in pre-release (`X.Y.Z-alpha.N`), `oito2_ui_platform` depends on the exact `oito2_ui_core` version. Only maintainers create `v*` tags.
 
-1. Set the new version in `Cargo.toml`, move each `CHANGELOG.md` `[Unreleased]` section to the version with its date, and commit.
+1. Set the new version in `Cargo.toml` (`[workspace.package]` and the `oito2_ui_core` entry of `[workspace.dependencies]`), run `cargo check --workspace` to update `Cargo.lock`, change the version in the READMEs and `docs/`, move each `CHANGELOG.md` `[Unreleased]` section to the version with its date, and commit to `main`.
 2. Tag the commit and push the tag:
 
    ```bash
@@ -98,7 +101,7 @@ Both crates share the workspace version (`[workspace.package] version` in `Cargo
    git push origin vX.Y.Z
    ```
 
-3. The **Release** workflow checks that the tag equals the workspace version, publishes to crates.io, through trusted publishing, the crates whose version isn't there yet, and drafts a GitHub Release with the changelog sections. Publish the draft after reviewing it.
+3. The **Release** workflow checks that the tag equals the workspace version and that its commit is on `main`, publishes to crates.io, through trusted publishing, the crates whose version isn't there yet, and drafts a GitHub Release with the changelog sections, marked as a pre-release for an `X.Y.Z-alpha.N` version. Publish the draft after reviewing it.
 
 Trusted publishing can only be configured for a crate that already exists on crates.io, so the first version of a new crate is published by hand, before its tag is pushed:
 
