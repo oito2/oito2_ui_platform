@@ -1,6 +1,6 @@
 [package]
 name = "oito2_ui_core"
-description = "Platform rules shared by the OITO2 user interfaces: desktop environment detection, window button layout, window control style, decoration mode and system settings composition."
+description = "Platform rules shared by the OITO2 user interfaces: desktop environment detection, window button layout, window control style, window decoration, system settings composition and color contrast."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -4,7 +4,7 @@
 
 # Conformidade
 
-A [especificação do OITO2 UI](https://github.com/oito2/oito2_ui/tree/main/spec) define as regras de plataforma e traz vetores de conformidade: entradas e o resultado que toda implementação deve dar para elas. O `oito2_ui_core` roda as suítes das regras que implementa.
+A [especificação do OITO2 UI](https://github.com/oito2/oito2_ui/tree/main/spec) define as regras de plataforma, janela e cor e traz vetores de conformidade: entradas e o resultado que toda implementação deve dar para elas. O `oito2_ui_core` roda as suítes das regras que implementa.
 
 `crates/oito2_ui_core/tests/vectors/` guarda uma cópia dessas suítes, tirada de uma versão da especificação, o `index.json` dela e o `source.json`, com o repositório, a tag e o commit da cópia.
 
@@ -14,6 +14,9 @@ A [especificação do OITO2 UI](https://github.com/oito2/oito2_ui/tree/main/spec
 
 | Suíte | Casos | Conferido contra |
 |---|---|---|
+| `color/contrast-ensure` | 96 | `contrast::ensure` |
+| `color/contrast-ratio` | 297 | `contrast::ratio`, com tolerância de 1e-9 |
+| `color/foreground-for` | 27 | `contrast::foreground_for` |
 | `platform/desktop-environment` | 24 | `DesktopEnvironment::detect` |
 | `platform/platform-flags` | 12 | as flags de `Platform` |
 | `platform/system-settings-fallback` | 24 | `SystemSettings::fallback`, campo a campo e como JSON |
@@ -25,7 +28,7 @@ A [especificação do OITO2 UI](https://github.com/oito2/oito2_ui/tree/main/spec
 
 Ele também confere se a versão minor do crate é a da especificação.
 
-A especificação não tem vetores para a composição das configurações lidas do sistema. Essas regras são testadas em `tests/compose.rs`.
+A especificação não tem vetores para a composição das configurações lidas do sistema nem para a decoração da janela. Essas regras são testadas em `tests/compose.rs` e em `src/decoration_mode.rs`.
 
 ## Como atualizar os vetores
 

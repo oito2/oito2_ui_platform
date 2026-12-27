@@ -9,13 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `DecorationMode` (`Auto`, `ClientSide`, `ServerSide`) and `DecorationMode::resolve`, which gives the `Decoration` (`ClientSide` or `ServerSide`) of a window by platform and Linux desktop.
+- `Color` and the module `contrast`: `luminance`, `ratio`, `min_ratio`, `foreground_for` and `ensure`.
+- `RawSettings::toolkit_accent`, serialized as `toolkitAccent`: the accent of the app's toolkit theme, set by the app. On Linux `compose` uses it when the portal and the desktop give no accent.
 - `Roundness` (`Round`, `SlightlyRound`, `Square`) and `Density` (`Compact`, `Standard`, `Spacious`), and the `SystemSettings` fields `roundness` and `density`, serialized as `roundness` and `density`. They are `None` for now: no store is read for them yet.
 
 ### Changed
 
 - **Breaking:** the pointer or touch enum `Density` is now `InputDensity`, and `Platform::density` is `Platform::input_density`. `Density` is the density of the specification.
-- The rules are tested against the conformance vectors of the OITO2 UI specification 0.8.1 instead of the fixture of the Flutter packages. No rule changed.
-
+- **Breaking:** the enum with `Native`, `Undecorated` and `GtkHeaderless` is now `WindowFrame`, and its parse error `ParseWindowFrameError`, whose message starts with "window frame". The JSON names are the same. `DecorationMode` is the decoration mode of the specification.
+- On native Windows and macOS `compose` gives `reduce_motion` as `Some(true)` or `None`: `None`, not `Some(false)`, when the user doesn't ask for reduced motion.
+- The rules are tested against the conformance vectors of the OITO2 UI specification 0.8.1 instead of the fixture of the Flutter packages.
 - **Breaking:** the crate is now `oito2_ui_core`; it was `oito2_foundation`. Replace the dependency and the `oito2_foundation::` paths.
 - The version jumps from 0.2 to 0.8: until 1.0.0 the minor version is the one of the OITO2 UI specification the crate implements. While 0.8.0 is in pre-release the API may change between alphas, so pin the exact version.
 - License: GPL-3.0-or-later instead of GPL-3.0-only.

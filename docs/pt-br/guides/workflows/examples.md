@@ -76,14 +76,33 @@ Campos ausentes recebem os valores padrão, então o JSON de leitores mais antig
 ## Decorações da janela
 
 ```rust
-use oito2_ui_core::{DecorationMode, window_menu};
+use oito2_ui_core::{DecorationMode, Platform, SystemSettings, WindowFrame, window_menu};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mode: DecorationMode = "gtk-headerless".parse()?;
-    let default = DecorationMode::platform_default(); // gtk-headerless on Linux, native on macOS, undecorated elsewhere
+    // Who draws the title bar: the app or the system, by the desktop.
+    let settings = SystemSettings::fallback(Platform::current(), None);
+    let decoration = DecorationMode::Auto.resolve(settings.platform, settings.desktop_environment);
+    // How a Tauri window is framed.
+    let frame: WindowFrame = "gtk-headerless".parse()?;
+    let default = WindowFrame::platform_default(); // gtk-headerless on Linux, native on macOS, undecorated elsewhere
     let (x, y) = window_menu::validate_position(120.0, 18.0)?;
     let show_menu = window_menu::supported(); // Linux and Windows
-    println!("{mode} {default} ({x}, {y}) {show_menu}");
+    println!("{decoration} {frame} {default} ({x}, {y}) {show_menu}");
     Ok(())
+}
+```
+
+## Contraste
+
+```rust
+use oito2_ui_core::{Color, contrast};
+
+fn main() {
+    let accent = Color::from_rgb8(0x00, 0x8C, 0xFF);
+    // Darkened until white text on it reaches 4.5:1.
+    let fill = contrast::ensure(accent, &[Color::WHITE], 4.5);
+    println!("{fill} {:.2}", contrast::ratio(fill, Color::WHITE));
+    // Black or white, whichever reads better on the accent.
+    println!("{}", contrast::foreground_for(accent));
 }
 ```

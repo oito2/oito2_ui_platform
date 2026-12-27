@@ -104,6 +104,12 @@ pub struct RawSettings {
     /// `accent-color` on Linux, where it wins over the desktop stores, and
     /// the system accent on Windows and macOS.
     pub system_accent: Option<String>,
+    /// The accent color of the app's toolkit theme as `#RRGGBB`, such as the
+    /// selection color of the GTK theme, or `None` when there is none or it
+    /// is transparent. The readers leave it `None`: an app that has a toolkit
+    /// sets it before composing. On native Linux it is the accent when no
+    /// other source gives one; elsewhere it isn't used.
+    pub toolkit_accent: Option<String>,
     /// Whether the system asks for high contrast.
     pub system_high_contrast: bool,
     /// The scheme the system asks for: the settings portal on Linux, the
@@ -352,6 +358,7 @@ mod tests {
             serde_json::Value::Null
         );
         assert_eq!(json["systemAccent"], serde_json::Value::Null);
+        assert_eq!(json["toolkitAccent"], serde_json::Value::Null);
         assert_eq!(json["systemHighContrast"], false);
         assert_eq!(json["colorScheme"], "dark");
         let back: RawSettings = serde_json::from_value(json).unwrap();
@@ -379,6 +386,7 @@ mod tests {
         assert_eq!(raw.color_scheme, None);
         assert_eq!(raw.system_reduce_motion, None);
         assert_eq!(raw.config.kde_cursor_size, None);
+        assert_eq!(raw.toolkit_accent, None);
         assert_eq!(
             raw.gsettings["org.gnome.desktop.interface/accent-color"],
             SettingValue::Text("teal".into())

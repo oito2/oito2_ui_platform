@@ -259,6 +259,55 @@ mod portal_accent {
     }
 }
 
+mod toolkit_accent {
+    use super::*;
+
+    fn with_toolkit(mut raw: RawSettings) -> RawSettings {
+        raw.toolkit_accent = Some("#ABCDEF".into());
+        raw
+    }
+
+    #[test]
+    fn is_the_last_source_on_every_linux_desktop() {
+        for desktop in ["GNOME", "KDE", "COSMIC", "XFCE", "LXQt", "MATE", "other"] {
+            let settings = compose(&with_toolkit(raw(desktop)));
+            assert_eq!(
+                settings.accent_color.as_deref(),
+                Some("#ABCDEF"),
+                "{desktop}"
+            );
+        }
+    }
+
+    #[test]
+    fn gives_way_to_the_portal_and_the_desktop_store() {
+        let gnome = text(raw("GNOME"), GNOME_INTERFACE, "accent-color", "purple");
+        let mut kde = raw("KDE");
+        kde.config.kde_accent_color = Some("#FF0000".into());
+        for (raw, expected) in [
+            (accent(raw("XFCE"), "#3399FF"), "#3399FF"),
+            (gnome, "#9141AC"),
+            (kde, "#FF0000"),
+        ] {
+            let settings = compose(&with_toolkit(raw));
+            assert_eq!(settings.accent_color.as_deref(), Some(expected));
+        }
+    }
+
+    #[test]
+    fn an_empty_one_is_no_accent() {
+        let mut raw = raw("XFCE");
+        raw.toolkit_accent = Some(String::new());
+        assert_eq!(compose(&raw).accent_color, None);
+    }
+
+    #[test]
+    fn is_not_used_outside_linux() {
+        let settings = SystemSettings::compose(&with_toolkit(raw("GNOME")), WINDOWS);
+        assert_eq!(settings.accent_color, None);
+    }
+}
+
 mod xfce_and_cosmic {
     use super::*;
 
@@ -595,8 +644,26 @@ mod motion_text_scale_and_cursor {
         raw.system_reduce_motion = Some(false);
         raw.system_text_scale_factor = Some(1.5);
         let settings = SystemSettings::compose(&raw, WINDOWS);
-        assert_eq!(settings.reduce_motion, Some(false));
+        assert_eq!(settings.reduce_motion, None);
         assert_eq!(settings.text_scale_factor, Some(1.5));
         assert_eq!(settings.cursor_size, None);
+    }
+
+    #[test]
+    fn native_windows_and_macos_report_reduced_motion_only_when_requested() {
+        let compose = |os, is_web, reduce| {
+            let mut raw = RawSettings::default();
+            raw.system_reduce_motion = reduce;
+            SystemSettings::compose(&raw, Platform::new(os, is_web)).reduce_motion
+        };
+        for os in [OperatingSystem::Windows, OperatingSystem::Macos] {
+            assert_eq!(compose(os, false, Some(true)), Some(true));
+            assert_eq!(compose(os, false, Some(false)), None);
+            assert_eq!(compose(os, false, None), None);
+            assert_eq!(compose(os, true, Some(false)), Some(false));
+        }
+        for os in [OperatingSystem::Android, OperatingSystem::Ios] {
+            assert_eq!(compose(os, false, Some(false)), Some(false));
+        }
     }
 }

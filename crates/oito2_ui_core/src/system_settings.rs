@@ -112,8 +112,9 @@ impl SystemSettings {
     /// - Accent: the settings portal's accent in `raw.system_accent`; without
     ///   it, `AccentColor` of `kdeglobals` on KDE and the named `accent-color`
     ///   of the GNOME palette on GNOME alone. Other desktops may install the
-    ///   GNOME schema without using it, so they have no accent beyond the
-    ///   portal.
+    ///   GNOME schema without using it, so its key is not read there. When
+    ///   none of these gives a color, the toolkit's accent in
+    ///   `raw.toolkit_accent`.
     /// - High contrast: the system preference, or a `kdeglobals` color scheme
     ///   containing "contrast" on KDE, or the `high-contrast` key or a GTK
     ///   theme containing "highcontrast" elsewhere.
@@ -153,6 +154,9 @@ impl SystemSettings {
     /// scheme, reduced motion and text scale factor count; the cursor size is
     /// `None` and everything else follows [`SystemSettings::fallback`].
     ///
+    /// On native Windows and macOS the reduced motion is `Some(true)` or `None`,
+    /// never `Some(false)`.
+    ///
     /// The roundness and the density are always `None`: no store is read for
     /// them.
     pub fn compose(raw: &RawSettings, platform: Platform) -> Self {
@@ -185,6 +189,11 @@ impl SystemSettings {
                 || environment.is_some_and(|environment| linux_high_contrast(raw, environment)),
             reduce_motion: match environment {
                 Some(environment) => linux_reduce_motion(raw, environment),
+                // Native Windows and macOS only report that the user asked
+                // for it.
+                None if platform.is_desktop_native() => {
+                    raw.system_reduce_motion.filter(|reduce| *reduce)
+                }
                 None => raw.system_reduce_motion,
             },
             text_scale_factor: match environment {
@@ -232,12 +241,13 @@ fn button_layout(raw: &RawSettings, environment: DesktopEnvironment) -> Option<W
     }
 }
 
-/// The Linux accent: KDE's, or GNOME's named accent, else the system's.
+/// The Linux accent: the portal's, else KDE's or GNOME's named accent, else
+/// the toolkit's.
 fn linux_accent(raw: &RawSettings, environment: DesktopEnvironment) -> Option<String> {
     if let Some(portal) = raw.system_accent.as_deref().filter(|c| !c.is_empty()) {
         return Some(portal.to_owned());
     }
-    match environment {
+    let desktop = match environment {
         DesktopEnvironment::Kde => raw
             .config
             .kde_accent_color
@@ -249,7 +259,8 @@ fn linux_accent(raw: &RawSettings, environment: DesktopEnvironment) -> Option<St
             .and_then(AccentColor::from_name)
             .map(|accent| accent.hex().to_owned()),
         _ => None,
-    }
+    };
+    desktop.or_else(|| raw.toolkit_accent.clone().filter(|c| !c.is_empty()))
 }
 
 /// Whether the Linux desktop asks for high contrast.

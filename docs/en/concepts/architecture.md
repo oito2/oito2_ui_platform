@@ -25,7 +25,8 @@ oito2_ui_platform/
 ├── crates/
 │   ├── oito2_ui_core/
 │   │   ├── src/               # platform, desktop_environment, window_*, decoration_mode,
-│   │   │                      # accent_color, color_scheme, raw, system_settings
+│   │   │                      # accent_color, color, color_scheme, contrast, geometry, raw,
+│   │   │                      # system_settings
 │   │   └── tests/             # conformance.rs, compose.rs, vectors/ (copied from oito2_ui)
 │   └── oito2_ui_platform/
 │       ├── src/               # lib, error, color, parsers, config, watcher,

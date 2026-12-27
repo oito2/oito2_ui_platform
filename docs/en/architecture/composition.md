@@ -46,7 +46,8 @@ In every format, unknown entries are ignored, each button is kept only at its fi
 - **Linux, first:** the settings portal's `accent-color` (`raw.system_accent`).
 - **KDE, without a portal accent:** `AccentColor` of `kdeglobals` (`r,g,b`, stored as `#RRGGBB`).
 - **GNOME, without a portal accent:** `org.gnome.desktop.interface accent-color`, when it is one of the nine palette names (`blue` `#3584E4`, `teal` `#2190A4`, `green` `#3A944A`, `yellow` `#C88800`, `orange` `#ED5B00`, `red` `#E62D42`, `pink` `#D56199`, `purple` `#9141AC`, `slate` `#6F8396`).
-- **Other Linux desktops:** no accent beyond the portal. They may install the GNOME schema without using it, so its key is not read there.
+- **Other Linux desktops:** no store of their own. They may install the GNOME schema without using it, so its key is not read there.
+- **Linux, last:** the accent of the app's toolkit theme (`raw.toolkit_accent`), such as the GTK selection color. The readers leave it `None`; an app that has a toolkit sets it before composing.
 - **Other platforms:** the system accent (`raw.system_accent`).
 
 ## High Contrast
@@ -79,7 +80,7 @@ On Linux, true when any source asks for it, false when a source states no such p
 | KDE | `AnimationDurationFactor` of `kdeglobals` equal to 0 (a missing factor is KDE's default speed, so KDE is never `None`) |
 | Xfce, LXQt, COSMIC | none: portal only |
 
-Elsewhere: `raw.system_reduce_motion`.
+On native Windows and macOS: true when `raw.system_reduce_motion` is true, `None` otherwise. Elsewhere: `raw.system_reduce_motion`.
 
 ## Text Scale Factor
 

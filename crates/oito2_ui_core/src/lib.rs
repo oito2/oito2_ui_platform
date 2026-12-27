@@ -14,8 +14,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 //! Platform rules shared by the OITO2 user interfaces: desktop environment
-//! detection, window button layout, window control style, decoration mode and
-//! the composition of system settings. Pure Rust: no I/O, no toolkit bindings.
+//! detection, window button layout, window control style, window decoration, the
+//! composition of system settings and color contrast. Pure Rust: no I/O, no toolkit bindings.
 //!
 //! The rules are those of the OITO2 UI behavior specification and are checked
 //! against its conformance vectors. [`RawSettings`] holds what a
@@ -25,7 +25,7 @@
 //!
 //! With the `serde` feature (on by default) every type serializes to the JSON
 //! the OITO2 Tauri plugins emit: lowercase enum names, camelCase fields,
-//! `DecorationMode` in kebab-case.
+//! `WindowFrame` in kebab-case. `Color` is the exception: it has no JSON form.
 
 #![deny(missing_docs)]
 #![doc(
@@ -36,7 +36,9 @@
 )]
 
 mod accent_color;
+mod color;
 mod color_scheme;
+pub mod contrast;
 mod decoration_mode;
 mod desktop_environment;
 mod geometry;
@@ -45,11 +47,13 @@ pub mod raw;
 mod system_settings;
 mod window_button_layout;
 mod window_control_style;
+mod window_frame;
 pub mod window_menu;
 
 pub use accent_color::AccentColor;
+pub use color::Color;
 pub use color_scheme::ColorScheme;
-pub use decoration_mode::{DecorationMode, ParseDecorationModeError};
+pub use decoration_mode::{Decoration, DecorationMode};
 pub use desktop_environment::DesktopEnvironment;
 pub use geometry::{Density, Roundness};
 pub use platform::{InputDensity, OperatingSystem, Platform};
@@ -57,6 +61,7 @@ pub use raw::{ConfigValues, RawSettings, SettingValue};
 pub use system_settings::SystemSettings;
 pub use window_button_layout::{WindowButton, WindowButtonLayout};
 pub use window_control_style::WindowControlStyle;
+pub use window_frame::{ParseWindowFrameError, WindowFrame};
 
 /// Compiles and runs the examples of `README.md` as documentation tests.
 #[cfg(doctest)]

@@ -14,7 +14,8 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
 | `DesktopEnvironment` | lowercase | `gnome`, `kde`, `xfce`, `budgie`, `cosmic`, `cinnamon`, `mate`, `lxqt`, `pantheon`, `unity`, `unknown` |
 | `WindowButton` | lowercase | `minimize`, `maximize`, `close` |
 | `WindowControlStyle` | lowercase | `gnome`, `breeze`, `xfwm`, `cosmic`, `windows`, `macos`, `none` |
-| `DecorationMode` | kebab-case | `native`, `undecorated`, `gtk-headerless` |
+| `DecorationMode`, `Decoration` | camelCase | `auto`, `clientSide`, `serverSide` |
+| `WindowFrame` | kebab-case | `native`, `undecorated`, `gtk-headerless` |
 | `AccentColor` | lowercase | `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `purple`, `slate` |
 | `ColorScheme`, `InputDensity` | lowercase | `light`, `dark`; `pointer`, `touch` |
 | `Roundness` | camelCase | `round`, `slightlyRound`, `square` |
@@ -53,6 +54,7 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
     "lxqtCursorSize": null
   },
   "systemAccent": "#3584E4",
+  "toolkitAccent": null,
   "systemHighContrast": false,
   "colorScheme": "dark",
   "systemReduceMotion": null,
@@ -60,7 +62,7 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
 }
 ```
 
-`colorScheme`, `xdgSessionType`, `systemReduceMotion`, `systemTextScaleFactor`, the numeric `gsettings` values and the `config` fields after `kdeColorScheme` other than `xfwmButtonLayout` and the COSMIC button flags are additions of OITO2 UI Platform to the plugins' original contract.
+`colorScheme`, `xdgSessionType`, `toolkitAccent`, `systemReduceMotion`, `systemTextScaleFactor`, the numeric `gsettings` values and the `config` fields after `kdeColorScheme` other than `xfwmButtonLayout` and the COSMIC button flags are additions of OITO2 UI Platform to the plugins' original contract.
 
 ## `SystemSettings`
 

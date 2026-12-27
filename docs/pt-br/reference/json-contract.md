@@ -14,7 +14,8 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
 | `DesktopEnvironment` | minúsculas | `gnome`, `kde`, `xfce`, `budgie`, `cosmic`, `cinnamon`, `mate`, `lxqt`, `pantheon`, `unity`, `unknown` |
 | `WindowButton` | minúsculas | `minimize`, `maximize`, `close` |
 | `WindowControlStyle` | minúsculas | `gnome`, `breeze`, `xfwm`, `cosmic`, `windows`, `macos`, `none` |
-| `DecorationMode` | kebab-case | `native`, `undecorated`, `gtk-headerless` |
+| `DecorationMode`, `Decoration` | camelCase | `auto`, `clientSide`, `serverSide` |
+| `WindowFrame` | kebab-case | `native`, `undecorated`, `gtk-headerless` |
 | `AccentColor` | minúsculas | `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `purple`, `slate` |
 | `ColorScheme`, `InputDensity` | minúsculas | `light`, `dark`; `pointer`, `touch` |
 | `Roundness` | camelCase | `round`, `slightlyRound`, `square` |
@@ -53,6 +54,7 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
     "lxqtCursorSize": null
   },
   "systemAccent": "#3584E4",
+  "toolkitAccent": null,
   "systemHighContrast": false,
   "colorScheme": "dark",
   "systemReduceMotion": null,
@@ -60,7 +62,7 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
 }
 ```
 
-`colorScheme`, `xdgSessionType`, `systemReduceMotion`, `systemTextScaleFactor`, os valores numéricos de `gsettings` e os campos de `config` depois de `kdeColorScheme`, exceto `xfwmButtonLayout` e as flags de botões do COSMIC, são acréscimos do OITO2 UI Platform ao contrato original dos plugins.
+`colorScheme`, `xdgSessionType`, `toolkitAccent`, `systemReduceMotion`, `systemTextScaleFactor`, os valores numéricos de `gsettings` e os campos de `config` depois de `kdeColorScheme`, exceto `xfwmButtonLayout` e as flags de botões do COSMIC, são acréscimos do OITO2 UI Platform ao contrato original dos plugins.
 
 ## `SystemSettings`
 

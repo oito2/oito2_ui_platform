@@ -17,8 +17,8 @@
 //! `tests/vectors/`: every case gives its expected result.
 
 use oito2_ui_core::{
-    DesktopEnvironment, OperatingSystem, Platform, SystemSettings, WindowButton,
-    WindowButtonLayout, WindowControlStyle,
+    Color, DesktopEnvironment, OperatingSystem, Platform, SystemSettings, WindowButton,
+    WindowButtonLayout, WindowControlStyle, contrast,
 };
 use serde_json::Value;
 
@@ -89,6 +89,14 @@ fn buttons(value: &Value) -> Vec<WindowButton> {
 /// The layout a JSON object with `leading` and `trailing` describes.
 fn layout(value: &Value) -> WindowButtonLayout {
     WindowButtonLayout::new(buttons(&value["leading"]), buttons(&value["trailing"]))
+}
+
+/// The color a JSON string holds.
+fn color(value: &Value) -> Color {
+    value
+        .as_str()
+        .and_then(Color::from_hex)
+        .expect("hexadecimal color")
 }
 
 #[test]
@@ -231,5 +239,39 @@ fn control_style() {
     run_suite!("window/control-style", 144, |input, expected| {
         let style = WindowControlStyle::resolve(platform(input), environment(input));
         assert_eq!(expected, style.as_str(), "{input}");
+    });
+}
+
+#[test]
+fn contrast_ratio() {
+    let suite = parse(include_str!("vectors/color/contrast-ratio.json"));
+    assert_eq!(suite["tolerance"].as_f64(), Some(1e-9));
+    run_suite!("color/contrast-ratio", 297, |input, expected| {
+        let ratio = contrast::ratio(color(&input["a"]), color(&input["b"]));
+        let expected = expected.as_f64().expect("number");
+        assert!((ratio - expected).abs() <= 1e-9, "{input}: {ratio}");
+    });
+}
+
+#[test]
+fn foreground_for() {
+    run_suite!("color/foreground-for", 27, |input, expected| {
+        let foreground = contrast::foreground_for(color(&input["background"]));
+        assert_eq!(expected, &foreground.to_hex(), "{input}");
+    });
+}
+
+#[test]
+fn contrast_ensure() {
+    run_suite!("color/contrast-ensure", 96, |input, expected| {
+        let backgrounds: Vec<Color> = input["backgrounds"]
+            .as_array()
+            .expect("backgrounds")
+            .iter()
+            .map(color)
+            .collect();
+        let target = input["target"].as_f64().expect("number");
+        let ensured = contrast::ensure(color(&input["color"]), &backgrounds, target);
+        assert_eq!(expected, &ensured.to_hex(), "{input}");
     });
 }

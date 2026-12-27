@@ -25,7 +25,7 @@ The crates are written for these consumers:
 | Consumer | Uses |
 |---|---|
 | `tauri-plugin-oito2-settings` (oito2_ui_svelte) | `read_raw_settings` and `watch`, forwarding `RawSettings` to the webview |
-| `tauri-plugin-oito2-window` (oito2_ui_svelte) | `DecorationMode`, `window_menu` |
+| `tauri-plugin-oito2-window` (oito2_ui_svelte) | `DecorationMode`, `WindowFrame`, `window_menu` |
 | oito2_ui_iced | `read_system_settings`, `watch` and the foundation types |
 
 ## What It Doesn't Do

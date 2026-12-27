@@ -28,7 +28,7 @@ Two crates, released together with one version:
 
 | Crate | What it holds |
 |---|---|
-| [`oito2_ui_core`](crates/oito2_ui_core/README.md) | Pure types and rules, no I/O: `Platform`, `DesktopEnvironment`, `WindowButtonLayout`, `WindowControlStyle`, `DecorationMode`, `AccentColor`, `ColorScheme`, `RawSettings` and `SystemSettings` with `fallback` and `compose`. |
+| [`oito2_ui_core`](crates/oito2_ui_core/README.md) | Pure types and rules, no I/O: `Platform`, `DesktopEnvironment`, `WindowButtonLayout`, `WindowControlStyle`, `DecorationMode`, `AccentColor`, `Color`, `contrast`, `ColorScheme`, `RawSettings` and `SystemSettings` with `fallback` and `compose`. |
 | [`oito2_ui_platform`](crates/oito2_ui_platform/README.md) | Readers and watchers of the system stores: GSettings, configuration files and the settings portal on Linux, the Windows Runtime on Windows, AppKit on macOS. |
 
 Main features:

@@ -46,7 +46,8 @@ Em todos os formatos, entradas desconhecidas são ignoradas, cada botão fica s�
 - **Linux, primeiro:** o `accent-color` do portal de configurações (`raw.system_accent`).
 - **KDE, sem destaque do portal:** `AccentColor` do `kdeglobals` (`r,g,b`, guardado como `#RRGGBB`).
 - **GNOME, sem destaque do portal:** `org.gnome.desktop.interface accent-color`, quando é um dos nove nomes da paleta (`blue` `#3584E4`, `teal` `#2190A4`, `green` `#3A944A`, `yellow` `#C88800`, `orange` `#ED5B00`, `red` `#E62D42`, `pink` `#D56199`, `purple` `#9141AC`, `slate` `#6F8396`).
-- **Demais desktops Linux:** nenhum destaque além do portal. Eles podem instalar o schema do GNOME sem usá-lo, então a chave dele não é lida lá.
+- **Demais desktops Linux:** nenhum armazenamento próprio. Eles podem instalar o schema do GNOME sem usá-lo, então a chave dele não é lida lá.
+- **Linux, por último:** o destaque do tema do toolkit do app (`raw.toolkit_accent`), como a cor de seleção do GTK. Os leitores o deixam `None`; um app que tem um toolkit o define antes de compor.
 - **Outras plataformas:** o destaque do sistema (`raw.system_accent`).
 
 ## Alto contraste
@@ -79,7 +80,7 @@ No Linux, verdadeiro quando alguma fonte pede, falso quando uma fonte não pede,
 | KDE | `AnimationDurationFactor` do `kdeglobals` igual a 0 (sem o fator vale a velocidade padrão do KDE, então o KDE nunca é `None`) |
 | Xfce, LXQt, COSMIC | nenhuma: só o portal |
 
-Nos demais: `raw.system_reduce_motion`.
+No Windows e no macOS nativos: verdadeiro quando `raw.system_reduce_motion` é verdadeiro, `None` caso contrário. Nos demais: `raw.system_reduce_motion`.
 
 ## Escala de texto
 

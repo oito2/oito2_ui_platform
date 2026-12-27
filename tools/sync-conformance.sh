@@ -34,6 +34,9 @@ tag="$2"
 target="$(cd "$(dirname "$0")/.." && pwd)/crates/oito2_ui_core/tests/vectors"
 
 suites=(
+  color/contrast-ensure
+  color/contrast-ratio
+  color/foreground-for
   platform/desktop-environment
   platform/platform-flags
   platform/system-settings-fallback

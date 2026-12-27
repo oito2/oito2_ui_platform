@@ -28,7 +28,7 @@ Dois crates, publicados juntos com uma única versão:
 
 | Crate | O que contém |
 |---|---|
-| [`oito2_ui_core`](../../crates/oito2_ui_core/README.md) | Tipos e regras puros, sem E/S: `Platform`, `DesktopEnvironment`, `WindowButtonLayout`, `WindowControlStyle`, `DecorationMode`, `AccentColor`, `ColorScheme`, `RawSettings` e `SystemSettings` com `fallback` e `compose`. |
+| [`oito2_ui_core`](../../crates/oito2_ui_core/README.md) | Tipos e regras puros, sem E/S: `Platform`, `DesktopEnvironment`, `WindowButtonLayout`, `WindowControlStyle`, `DecorationMode`, `AccentColor`, `Color`, `contrast`, `ColorScheme`, `RawSettings` e `SystemSettings` com `fallback` e `compose`. |
 | [`oito2_ui_platform`](../../crates/oito2_ui_platform/README.md) | Leitores e observadores dos armazenamentos do sistema: GSettings, arquivos de configuração e o portal de configurações no Linux, o Windows Runtime no Windows, o AppKit no macOS. |
 
 Principais recursos:

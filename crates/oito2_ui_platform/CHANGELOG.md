@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `read_system_settings` gives `reduce_motion` as `None` instead of `Some(false)` on Windows and macOS when the user doesn't ask for reduced motion.
+- **Breaking:** `foundation::DecorationMode` is now `foundation::WindowFrame`; the old name is the decoration mode of the specification (see the `oito2_ui_core` changelog).
 - **Breaking:** the re-exported `SystemSettings` gains `roundness` and `density`, and `foundation::Density` is now `foundation::InputDensity` (see the `oito2_ui_core` changelog).
 - **Breaking:** the crate is now `oito2_ui_platform`; it was `oito2_settings`. Replace the dependency and the `oito2_settings::` paths. It depends on `oito2_ui_core`, which replaces `oito2_foundation` and is still re-exported as `foundation`.
 - The version jumps from 0.2 to 0.8: until 1.0.0 the minor version is the one of the OITO2 UI specification the crate implements. While 0.8.0 is in pre-release the API may change between alphas, so pin the exact version.
