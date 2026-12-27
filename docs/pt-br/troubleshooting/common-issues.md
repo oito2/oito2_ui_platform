@@ -20,9 +20,9 @@ Dentro do sandbox, o GSettings e os arquivos de configuração do host não fica
 
 ## Linux: uma mudança não é informada
 
-Um diretório de configuração que ainda não existe (por exemplo `~/.config/cosmic/com.system76.CosmicTheme.Mode/v1` numa conta nova) é aguardado, e um diretório apagado volta a ser observado quando reaparece. O próprio diretório base de configuração (`$XDG_CONFIG_HOME`, ou `~/.config`) precisa existir quando o observador começa: se ele não existe, ou é apagado depois, as mudanças de arquivo só são informadas depois que o observador é criado de novo. As mudanças do GSettings e do portal são informadas de qualquer forma.
+Um diretório de configuração que ainda não existe (por exemplo `~/.config/cosmic/com.system76.CosmicTheme.Mode/v1` numa conta nova) é aguardado, e um diretório apagado volta a ser observado quando reaparece. O mesmo vale para o próprio diretório base de configuração (`$XDG_CONFIG_HOME`, ou `~/.config`). Um `XDG_CONFIG_HOME` relativo é ignorado, e `~/.config` é usado no lugar.
 
-## macOS: o `watch` não informa nada
+## macOS: o `watch` não informa mudanças
 
 As notificações chegam pelo run loop principal do aplicativo. Um programa de linha de comando (como o exemplo `print_settings`) não roda um; um aplicativo AppKit — winit, Iced ou Tauri — roda.
 

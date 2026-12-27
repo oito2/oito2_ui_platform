@@ -18,8 +18,8 @@
 
 use oito2_ui_core::raw::schemas::{GNOME_A11Y, GNOME_INTERFACE, GNOME_WM};
 use oito2_ui_core::{
-    AccentColor, ColorScheme, DesktopEnvironment, OperatingSystem, Platform, RawSettings,
-    SettingValue, SystemSettings, WindowButton, WindowButtonLayout, WindowControlStyle,
+    AccentColor, ColorScheme, Density, DesktopEnvironment, OperatingSystem, Platform, RawSettings,
+    Roundness, SettingValue, SystemSettings, WindowButton, WindowButtonLayout, WindowControlStyle,
 };
 
 const LINUX: Platform = Platform::new(OperatingSystem::Linux, false);
@@ -664,6 +664,64 @@ mod motion_text_scale_and_cursor {
         }
         for os in [OperatingSystem::Android, OperatingSystem::Ios] {
             assert_eq!(compose(os, false, Some(false)), Some(false));
+        }
+    }
+}
+
+mod roundness_and_density {
+    use super::*;
+
+    /// The settings of `desktop` with the COSMIC values given.
+    fn with(desktop: &str, radius: Option<&str>, density: Option<&str>) -> RawSettings {
+        let mut raw = raw(desktop);
+        raw.config.cosmic_radius_m = radius.map(str::to_owned);
+        raw.config.cosmic_interface_density = density.map(str::to_owned);
+        raw
+    }
+
+    #[test]
+    fn cosmic_reads_the_roundness_from_the_radius() {
+        let read = |radius| compose(&with("COSMIC", radius, None)).roundness;
+        for (radius, roundness) in [
+            ("16.0", Roundness::Round),
+            ("16", Roundness::Round),
+            ("15.6", Roundness::Round),
+            ("16.5", Roundness::Square),
+            ("8.0", Roundness::SlightlyRound),
+            ("8.4", Roundness::SlightlyRound),
+            ("7.5", Roundness::Square),
+            ("2.0", Roundness::Square),
+            ("0", Roundness::Square),
+            ("-1", Roundness::Square),
+        ] {
+            assert_eq!(read(Some(radius)), Some(roundness), "{radius}");
+        }
+        assert_eq!(read(Some("x")), None);
+        assert_eq!(read(None), None);
+    }
+
+    #[test]
+    fn cosmic_reads_the_density_by_name() {
+        let read = |density| compose(&with("COSMIC", None, density)).density;
+        assert_eq!(read(Some("Compact")), Some(Density::Compact));
+        assert_eq!(read(Some("Standard")), Some(Density::Standard));
+        assert_eq!(read(Some("Spacious")), Some(Density::Spacious));
+        assert_eq!(read(Some("compact")), None);
+        assert_eq!(read(Some("")), None);
+        assert_eq!(read(None), None);
+    }
+
+    #[test]
+    fn are_unknown_everywhere_else() {
+        for desktop in ["GNOME", "KDE", "XFCE", "LXQt", "other"] {
+            let settings = compose(&with(desktop, Some("16.0"), Some("Compact")));
+            assert_eq!(settings.roundness, None, "{desktop}");
+            assert_eq!(settings.density, None, "{desktop}");
+        }
+        let raw = with("COSMIC", Some("16.0"), Some("Compact"));
+        for system in [OperatingSystem::Windows, OperatingSystem::Macos] {
+            let settings = SystemSettings::compose(&raw, Platform::new(system, false));
+            assert_eq!((settings.roundness, settings.density), (None, None));
         }
     }
 }

@@ -48,23 +48,28 @@ pub fn ini_value(content: &str, group: &str, key: &str) -> Option<String> {
 }
 
 /// Returns the `value` attribute of the xfconf `<property name="…">` element called
-/// `name`, with XML entities unescaped, or `None` when there is none.
+/// `name`, with XML entities unescaped, or `None` when there is none. The attributes may
+/// be on lines of their own and the value may contain `>`.
 pub fn xfconf_property(content: &str, name: &str) -> Option<String> {
-    let needle = format!("<property name=\"{name}\"");
-    let mut rest = content;
-    while let Some(start) = rest.find(&needle) {
-        let element = &rest[start..];
-        let end = element.find('>').unwrap_or(element.len());
-        let tag = &element[..end];
-        if let Some(position) = tag.find(" value=\"") {
-            let value = &tag[position + 8..];
-            if let Some(close) = value.find('"') {
-                return Some(unescape_xml(&value[..close]));
-            }
+    let name = format!("name=\"{name}\"");
+    content.split("<property").skip(1).find_map(|element| {
+        let attributes = element.trim_start();
+        if attributes.len() == element.len() {
+            return None;
         }
-        rest = &element[needle.len()..];
-    }
-    None
+        value_attribute(attributes.strip_prefix(&name)?).map(unescape_xml)
+    })
+}
+
+/// The text of the first `value` attribute that starts before the tag's end, as written.
+fn value_attribute(attributes: &str) -> Option<&str> {
+    const START: &str = "value=\"";
+    let end = attributes.find('>').unwrap_or(attributes.len());
+    let (position, _) = attributes[..end]
+        .match_indices(START)
+        .find(|(position, _)| attributes[..*position].ends_with(char::is_whitespace))?;
+    let value = &attributes[position + START.len()..];
+    value.find('"').map(|close| &value[..close])
 }
 
 /// Parses a COSMIC boolean setting file: `true` or `false`, ignoring surrounding space.
@@ -88,6 +93,41 @@ pub fn cosmic_optional_int(content: &str) -> Option<i64> {
         return None;
     }
     number.parse().ok()
+}
+
+/// Returns the first number of `radius_m` in a COSMIC `corner_radii` file, such as `16.0`
+/// for `radius_m: (16.0, 16.0, 16.0, 16.0)`, as written, or `None` without one. The
+/// values may be between parentheses or brackets.
+pub fn cosmic_radius_m(content: &str) -> Option<String> {
+    const FIELD: &str = "radius_m";
+    content.match_indices(FIELD).find_map(|(position, _)| {
+        let values = content[position + FIELD.len()..]
+            .trim_start()
+            .strip_prefix(':')?
+            .trim_start()
+            .strip_prefix(['(', '['])?
+            .trim_start();
+        leading_number(values).map(str::to_owned)
+    })
+}
+
+/// The decimal number `text` starts with: an optional minus sign, digits and an optional
+/// fraction.
+fn leading_number(text: &str) -> Option<&str> {
+    let digits = |from: usize| text[from..].bytes().take_while(u8::is_ascii_digit).count();
+    let sign = usize::from(text.starts_with('-'));
+    let whole = digits(sign);
+    if whole == 0 {
+        return None;
+    }
+    let mut end = sign + whole;
+    if text[end..].starts_with('.') {
+        match digits(end + 1) {
+            0 => {}
+            fraction => end += 1 + fraction,
+        }
+    }
+    Some(&text[..end])
 }
 
 /// Parses a KDE `r,g,b` color into `#RRGGBB`, or `None` unless it has three components
@@ -186,6 +226,56 @@ ButtonsOnLeft=ignored
         assert_eq!(xfconf_property(XFWM, "missing"), None);
         // A property without a value (a group) is skipped.
         assert_eq!(xfconf_property(XFWM, "general"), None);
+    }
+
+    #[test]
+    fn xfconf_reads_values_with_a_greater_than_sign() {
+        let content = r#"<property name="button_layout" type="string" value="CHM>|O"/>"#;
+        assert_eq!(
+            xfconf_property(content, "button_layout").as_deref(),
+            Some("CHM>|O")
+        );
+    }
+
+    #[test]
+    fn xfconf_reads_attributes_on_lines_of_their_own() {
+        let content = "<property\n\tname=\"DPI\"\n\ttype=\"int\"\n\tvalue=\"120\"\n/>";
+        assert_eq!(xfconf_property(content, "DPI").as_deref(), Some("120"));
+    }
+
+    #[test]
+    fn xfconf_reads_only_the_value_of_the_named_element() {
+        // The group has no value, and the next element's value isn't its own.
+        let content = r#"<property name="DPI" type="empty"><property name="x" value="1"/></property>
+            <property name="DPI" old-value="2" value="3"/>"#;
+        assert_eq!(xfconf_property(content, "DPI").as_deref(), Some("3"));
+        assert_eq!(
+            xfconf_property(r#"<property name="DPI" value="3"#, "DPI"),
+            None
+        );
+        assert_eq!(
+            xfconf_property(r#"<propertyname="DPI" value="3"/>"#, "DPI"),
+            None
+        );
+    }
+
+    #[test]
+    fn cosmic_radius_m_reads_the_first_number() {
+        let theme = "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_s: (8.0, 8.0, 8.0, 8.0),\n    radius_m: (16.0, 16.0, 16.0, 16.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)";
+        assert_eq!(cosmic_radius_m(theme).as_deref(), Some("16.0"));
+        for (content, radius) in [
+            ("radius_m:[8,8,8,8]", Some("8")),
+            ("radius_m : ( 2.5 , 1.0)", Some("2.5")),
+            ("radius_m: (-1.0)", Some("-1.0")),
+            ("radius_m: (4.)", Some("4")),
+            ("radius_m: (x), radius_m: (8.0)", Some("8.0")),
+            ("radius_m: 16.0", None),
+            ("radius_m: ()", None),
+            ("radius_s: (8.0)", None),
+            ("", None),
+        ] {
+            assert_eq!(cosmic_radius_m(content).as_deref(), radius, "{content}");
+        }
     }
 
     #[test]

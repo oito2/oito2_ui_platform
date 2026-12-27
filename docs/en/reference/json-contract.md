@@ -45,6 +45,8 @@ With the `serde` feature, the types serialize to the JSON the oito2 Tauri plugin
     "cosmicShowMinimize": null,
     "cosmicShowMaximize": null,
     "cosmicIsDark": null,
+    "cosmicRadiusM": null,
+    "cosmicInterfaceDensity": null,
     "kdeAnimationDurationFactor": null,
     "kdeForceFontDpi": null,
     "kdeCursorSize": null,

@@ -20,7 +20,9 @@ use std::path::{Path, PathBuf};
 use oito2_ui_core::raw::files;
 
 use crate::ConfigValues;
-use crate::parsers::{cosmic_bool, cosmic_optional_int, ini_value, kde_color, xfconf_property};
+use crate::parsers::{
+    cosmic_bool, cosmic_optional_int, cosmic_radius_m, ini_value, kde_color, xfconf_property,
+};
 
 /// The largest configuration file read, in bytes; larger files are ignored.
 const MAX_FILE_SIZE: u64 = 1024 * 1024;
@@ -48,6 +50,19 @@ fn read(home: &Path, relative: &str) -> Option<String> {
     std::fs::read_to_string(path).ok()
 }
 
+/// Reads the `radius_m` of the COSMIC theme that is active: the dark one
+/// unless `is_dark` is false. The older version of the theme is read when the
+/// newer file is missing.
+fn read_cosmic_radius(home: &Path, is_dark: Option<bool>) -> Option<String> {
+    let (current, older) = if is_dark == Some(false) {
+        (files::COSMIC_LIGHT_RADII, files::COSMIC_LIGHT_RADII_V1)
+    } else {
+        (files::COSMIC_DARK_RADII, files::COSMIC_DARK_RADII_V1)
+    };
+    let content = read(home, current).or_else(|| read(home, older))?;
+    cosmic_radius_m(&content)
+}
+
 /// Extracts the values the settings need from the KDE, Xfce, COSMIC and LXQt
 /// files under `home`, reading each file once; missing files leave their
 /// values empty.
@@ -72,6 +87,9 @@ pub fn read_config(home: &Path) -> ConfigValues {
     values.cosmic_show_minimize = cosmic_flag(files::COSMIC_MINIMIZE);
     values.cosmic_show_maximize = cosmic_flag(files::COSMIC_MAXIMIZE);
     values.cosmic_is_dark = cosmic_flag(files::COSMIC_DARK);
+    values.cosmic_radius_m = read_cosmic_radius(home, values.cosmic_is_dark);
+    values.cosmic_interface_density =
+        read(home, files::COSMIC_DENSITY).map(|content| content.trim().to_owned());
     values.kde_animation_duration_factor = ini_value(&kdeglobals, "KDE", "AnimationDurationFactor");
     values.kde_force_font_dpi = ini_value(&kcmfonts, "General", "forceFontDPI");
     values.kde_cursor_size = ini_value(&kcminputrc, "Mouse", "cursorSize");
@@ -160,6 +178,8 @@ mod tests {
         write(&home, files::COSMIC_MINIMIZE, "false");
         write(&home, files::COSMIC_MAXIMIZE, "true\n");
         write(&home, files::COSMIC_DARK, "true");
+        write(&home, files::COSMIC_DARK_RADII, "(radius_m: (8.0, 8.0))");
+        write(&home, files::COSMIC_DENSITY, "Spacious\n");
         write(&home, files::KCMFONTS, "[General]\nforceFontDPI=144\n");
         write(&home, files::KCMINPUTRC, "[Mouse]\ncursorSize=48\n");
         write(
@@ -185,6 +205,8 @@ mod tests {
         assert_eq!(values.cosmic_show_minimize, Some(false));
         assert_eq!(values.cosmic_show_maximize, Some(true));
         assert_eq!(values.cosmic_is_dark, Some(true));
+        assert_eq!(values.cosmic_radius_m.as_deref(), Some("8.0"));
+        assert_eq!(values.cosmic_interface_density.as_deref(), Some("Spacious"));
         assert_eq!(values.kde_animation_duration_factor.as_deref(), Some("0"));
         assert_eq!(values.kde_force_font_dpi.as_deref(), Some("144"));
         assert_eq!(values.kde_cursor_size.as_deref(), Some("48"));
@@ -192,6 +214,32 @@ mod tests {
         assert_eq!(values.xfce_cursor_size.as_deref(), Some("32"));
         assert_eq!(values.cosmic_cursor_size, Some(40));
         assert_eq!(values.lxqt_cursor_size.as_deref(), Some("36"));
+        let _ = std::fs::remove_dir_all(home);
+    }
+
+    #[test]
+    fn reads_the_radius_of_the_active_cosmic_theme() {
+        let home = temp_home("radius");
+        let radius = || read_config(&home).cosmic_radius_m;
+        write(&home, files::COSMIC_DARK_RADII_V1, "(radius_m: (1.0))");
+        write(&home, files::COSMIC_LIGHT_RADII_V1, "(radius_m: (2.0))");
+        // The dark theme is active without a flag or with an invalid one.
+        assert_eq!(radius().as_deref(), Some("1.0"));
+        write(&home, files::COSMIC_DARK, "maybe");
+        assert_eq!(radius().as_deref(), Some("1.0"));
+        write(&home, files::COSMIC_DARK, "false");
+        assert_eq!(radius().as_deref(), Some("2.0"));
+
+        // The newer version of each theme wins.
+        write(&home, files::COSMIC_DARK_RADII, "(radius_m: (3.0))");
+        write(&home, files::COSMIC_LIGHT_RADII, "(radius_m: (4.0))");
+        assert_eq!(radius().as_deref(), Some("4.0"));
+        write(&home, files::COSMIC_DARK, "true");
+        assert_eq!(radius().as_deref(), Some("3.0"));
+
+        // A newer file without a radius doesn't fall back to the older one.
+        write(&home, files::COSMIC_DARK_RADII, "()");
+        assert_eq!(radius(), None);
         let _ = std::fs::remove_dir_all(home);
     }
 
@@ -206,7 +254,7 @@ mod tests {
     fn groups_the_watched_files_by_directory() {
         let home = PathBuf::from("/c");
         let watched = watched_files(&home);
-        assert_eq!(watched.len(), 6);
+        assert_eq!(watched.len(), 10);
         assert_eq!(
             watched[0],
             (
@@ -225,7 +273,11 @@ mod tests {
         );
         assert_eq!(
             watched[2].1,
-            vec!["show_minimize".to_owned(), "show_maximize".to_owned()]
+            vec![
+                "show_minimize".to_owned(),
+                "show_maximize".to_owned(),
+                "interface_density".to_owned()
+            ]
         );
         assert_eq!(
             watched[3],
@@ -234,15 +286,27 @@ mod tests {
                 vec!["is_dark".to_owned()]
             )
         );
+        for (index, theme) in ["Dark/v2", "Light/v2", "Dark/v1", "Light/v1"]
+            .into_iter()
+            .enumerate()
+        {
+            assert_eq!(
+                watched[4 + index],
+                (
+                    PathBuf::from(format!("/c/cosmic/com.system76.CosmicTheme.{theme}")),
+                    vec!["corner_radii".to_owned()]
+                )
+            );
+        }
         assert_eq!(
-            watched[4],
+            watched[8],
             (
                 PathBuf::from("/c/cosmic/com.system76.CosmicComp/v1"),
                 vec!["cursor_size".to_owned()]
             )
         );
         assert_eq!(
-            watched[5],
+            watched[9],
             (PathBuf::from("/c/lxqt"), vec!["session.conf".to_owned()])
         );
     }

@@ -34,9 +34,11 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
 }
 ```
 
+The first event carries the current settings and may come before the webview listens, so the webview still asks for them once with `read_settings`.
+
 ## An Event Loop
 
-Any event loop can receive the changes through a channel; the callback runs on a watcher thread:
+Any event loop can receive the settings through a channel; the callback runs on a watcher thread:
 
 ```rust,no_run
 use std::sync::mpsc;
@@ -48,7 +50,7 @@ fn main() -> Result<(), oito2_ui_platform::Error> {
         let _ = sender.send(SystemSettings::compose(raw, Platform::current()));
     })?;
 
-    // In the loop: apply every new value.
+    // In the loop: apply the current value, then every new one.
     while let Ok(settings) = receiver.recv() {
         println!("apply {:?}", settings.color_scheme);
     }

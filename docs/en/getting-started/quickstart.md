@@ -53,8 +53,8 @@ fn main() -> Result<(), oito2_ui_platform::Error> {
 }
 ```
 
-- The callback runs on a thread of the watcher, once per burst of changes and only when the values changed.
-- The watcher doesn't report the initial values: read them first with `read_raw_settings`.
+- The first callback brings the current settings, so there is no need to read them before.
+- After it, the callback runs once per burst of changes and only when the values changed. It always runs on a thread of the watcher.
 - On macOS the changes arrive through the application's main run loop (every AppKit application, winit and Tauri included, runs one).
 
 ## Use Only the Rules

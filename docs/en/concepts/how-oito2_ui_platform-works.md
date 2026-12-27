@@ -36,7 +36,7 @@ The result is a `RawSettings`. See [Settings sources](../reference/settings-sour
 `watch(callback)` starts two threads:
 
 - a **platform thread** that listens to the system's change notifications — GSettings signals, file monitors and the portal signal on Linux; `UISettings` and `AccessibilitySettings` events on Windows; notification observers on macOS — and only reports "something changed";
-- an **emitter thread** that waits 150 ms without new reports, reads the settings again, compares them with the last ones and calls the callback only when they differ.
+- an **emitter thread** that first reads the settings and calls the callback with them; then, after each report, it waits 150 ms without new reports, reads the settings again, compares them with the last ones and calls the callback only when they differ.
 
 Dropping the returned `SettingsWatcher` stops both threads. See [Watchers](../architecture/watchers.md).
 

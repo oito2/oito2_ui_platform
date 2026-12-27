@@ -40,8 +40,8 @@ A documentação completa, com todas as assinaturas, fica no docs.rs (`cargo doc
 |---|---|---|
 | `read_raw_settings()` | fn | Lê os armazenamentos da plataforma em execução para um `RawSettings` |
 | `read_system_settings()` | fn | `read_raw_settings` composto para `Platform::current()` |
-| `watch(on_change)` | fn (feature `watch`) | Inicia um `SettingsWatcher`; `Error::Unsupported` fora do Linux, Windows e macOS |
-| `SettingsWatcher` | struct (feature `watch`) | Informa mudanças até ser descartado; `Send + Sync` |
+| `watch(on_change)` | fn (feature `watch`) | Inicia um `SettingsWatcher`, que informa as configurações atuais e depois cada mudança; `Error::Unsupported` fora do Linux, Windows e macOS |
+| `SettingsWatcher` | struct (feature `watch`) | Informa as configurações até ser descartado; `Send + Sync` |
 | `Error`, `Result` | enum, alias | `Unsupported(String)`, `Internal(String)` |
 | `foundation` | reexport | O crate `oito2_ui_core` inteiro |
 | `RawSettings`, `SystemSettings`, `Platform`, `ColorScheme`, `ConfigValues`, `SettingValue` | reexports | Do `oito2_ui_core` |

@@ -48,8 +48,8 @@ use crate::{Error, RawSettings, Result};
 /// between light and dark.
 const THEME_CHANGED: &str = "AppleInterfaceThemeChangedNotification";
 
-/// Watches the macOS settings and calls `on_change` with the new settings
-/// after each change.
+/// Watches the macOS settings and calls `on_change` with the
+/// current settings and then with the new ones after each change.
 pub fn watch(on_change: impl Fn(&RawSettings) + Send + 'static) -> Result<SettingsWatcher> {
     SettingsWatcher::start(
         Box::new(super::read),

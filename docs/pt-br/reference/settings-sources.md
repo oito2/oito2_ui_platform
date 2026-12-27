@@ -18,7 +18,7 @@ De onde vem cada valor de `SystemSettings` em cada sistema; as seções abaixo l
 | `reduce_motion` | Portal, GSettings, `kdeglobals` | `UISettings` | `NSWorkspace` |
 | `text_scale_factor` | GSettings, `kcmfonts`, `xsettings.xml` | `UISettings` | `None` |
 | `cursor_size` | GSettings, `kcminputrc`, `xsettings.xml`, arquivos do COSMIC e do LXQt | `None` | `None` |
-| `roundness`, `density` | `None` (ainda não lido) | `None` | `None` |
+| `roundness`, `density` | Arquivos do COSMIC | `None` | `None` |
 
 ## Linux — Sessão
 
@@ -66,6 +66,8 @@ Relativos a `XDG_CONFIG_HOME` (ou `$HOME/.config`); arquivos maiores que 1 MiB s
 | `cosmic/com.system76.CosmicTk/v1/show_minimize` | `true`/`false` | `cosmic_show_minimize` |
 | `cosmic/com.system76.CosmicTk/v1/show_maximize` | `true`/`false` | `cosmic_show_maximize` |
 | `cosmic/com.system76.CosmicTheme.Mode/v1/is_dark` | `true`/`false` | `cosmic_is_dark` |
+| `cosmic/com.system76.CosmicTheme.{Dark,Light}/v2/corner_radii`, ou `…/v1/corner_radii` quando o arquivo da `v2` não existe | primeiro número de `radius_m`, no tema claro quando `is_dark` é `false`, senão no escuro | `cosmic_radius_m` (como escrito) |
+| `cosmic/com.system76.CosmicTk/v1/interface_density` | `Compact`, `Standard` ou `Spacious` | `cosmic_interface_density` (como escrito) |
 | `kdeglobals` | `[KDE] AnimationDurationFactor` | `kde_animation_duration_factor` (como escrito) |
 | `kcmfonts` | `[General] forceFontDPI` | `kde_force_font_dpi` (como escrito) |
 | `kcminputrc` | `[Mouse] cursorSize` | `kde_cursor_size` (como escrito) |

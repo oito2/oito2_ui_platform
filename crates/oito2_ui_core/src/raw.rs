@@ -59,6 +59,11 @@ pub struct ConfigValues {
     pub cosmic_show_maximize: Option<bool>,
     /// COSMIC's `is_dark` theme mode flag.
     pub cosmic_is_dark: Option<bool>,
+    /// The first number of `radius_m` in the `corner_radii` of COSMIC's
+    /// active theme, as written.
+    pub cosmic_radius_m: Option<String>,
+    /// COSMIC's `interface_density`, without surrounding spaces.
+    pub cosmic_interface_density: Option<String>,
     /// `AnimationDurationFactor` of `[KDE]` in `kdeglobals`, as written.
     pub kde_animation_duration_factor: Option<String>,
     /// `forceFontDPI` of `[General]` in `kcmfonts`, as written.
@@ -231,8 +236,20 @@ pub mod files {
     pub const COSMIC_MINIMIZE: &str = "cosmic/com.system76.CosmicTk/v1/show_minimize";
     /// COSMIC's `show_maximize` flag.
     pub const COSMIC_MAXIMIZE: &str = "cosmic/com.system76.CosmicTk/v1/show_maximize";
+    /// COSMIC's interface density.
+    pub const COSMIC_DENSITY: &str = "cosmic/com.system76.CosmicTk/v1/interface_density";
     /// COSMIC's `is_dark` theme mode flag.
     pub const COSMIC_DARK: &str = "cosmic/com.system76.CosmicTheme.Mode/v1/is_dark";
+    /// The corner radii of COSMIC's dark theme.
+    pub const COSMIC_DARK_RADII: &str = "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii";
+    /// The corner radii of COSMIC's light theme.
+    pub const COSMIC_LIGHT_RADII: &str = "cosmic/com.system76.CosmicTheme.Light/v2/corner_radii";
+    /// The corner radii of COSMIC's dark theme in the older version of the
+    /// theme, used when the newer file is missing.
+    pub const COSMIC_DARK_RADII_V1: &str = "cosmic/com.system76.CosmicTheme.Dark/v1/corner_radii";
+    /// The corner radii of COSMIC's light theme in the older version of the
+    /// theme, used when the newer file is missing.
+    pub const COSMIC_LIGHT_RADII_V1: &str = "cosmic/com.system76.CosmicTheme.Light/v1/corner_radii";
     /// COSMIC's cursor size.
     pub const COSMIC_CURSOR_SIZE: &str = "cosmic/com.system76.CosmicComp/v1/cursor_size";
     /// LXQt's session settings, with the cursor size.
@@ -247,7 +264,12 @@ pub mod files {
         XSETTINGS,
         COSMIC_MINIMIZE,
         COSMIC_MAXIMIZE,
+        COSMIC_DENSITY,
         COSMIC_DARK,
+        COSMIC_DARK_RADII,
+        COSMIC_LIGHT_RADII,
+        COSMIC_DARK_RADII_V1,
+        COSMIC_LIGHT_RADII_V1,
         COSMIC_CURSOR_SIZE,
         LXQT_SESSION,
     ];
@@ -330,6 +352,8 @@ mod tests {
         );
         raw.config.cosmic_show_minimize = Some(false);
         raw.config.cosmic_cursor_size = Some(32);
+        raw.config.cosmic_radius_m = Some("8.0".into());
+        raw.config.cosmic_interface_density = Some("Compact".into());
         raw.color_scheme = Some(ColorScheme::Dark);
         raw.system_reduce_motion = Some(true);
         let json = serde_json::to_value(&raw).unwrap();
@@ -349,6 +373,8 @@ mod tests {
         );
         assert_eq!(json["config"]["cosmicShowMinimize"], false);
         assert_eq!(json["config"]["cosmicCursorSize"], 32);
+        assert_eq!(json["config"]["cosmicRadiusM"], "8.0");
+        assert_eq!(json["config"]["cosmicInterfaceDensity"], "Compact");
         assert_eq!(json["config"]["kdeForceFontDpi"], serde_json::Value::Null);
         assert_eq!(json["xdgSessionType"], serde_json::Value::Null);
         assert_eq!(json["systemReduceMotion"], true);
@@ -383,6 +409,8 @@ mod tests {
         assert_eq!(raw.config.kwin_buttons_on_left.as_deref(), Some("MS"));
         assert_eq!(raw.config.kde_look_and_feel_package, None);
         assert_eq!(raw.config.cosmic_is_dark, None);
+        assert_eq!(raw.config.cosmic_radius_m, None);
+        assert_eq!(raw.config.cosmic_interface_density, None);
         assert_eq!(raw.color_scheme, None);
         assert_eq!(raw.system_reduce_motion, None);
         assert_eq!(raw.config.kde_cursor_size, None);

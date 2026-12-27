@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DecorationMode` (`Auto`, `ClientSide`, `ServerSide`) and `DecorationMode::resolve`, which gives the `Decoration` (`ClientSide` or `ServerSide`) of a window by platform and Linux desktop.
 - `Color` and the module `contrast`: `luminance`, `ratio`, `min_ratio`, `foreground_for` and `ensure`.
 - `RawSettings::toolkit_accent`, serialized as `toolkitAccent`: the accent of the app's toolkit theme, set by the app. On Linux `compose` uses it when the portal and the desktop give no accent.
-- `Roundness` (`Round`, `SlightlyRound`, `Square`) and `Density` (`Compact`, `Standard`, `Spacious`), and the `SystemSettings` fields `roundness` and `density`, serialized as `roundness` and `density`. They are `None` for now: no store is read for them yet.
+- `Roundness` (`Round`, `SlightlyRound`, `Square`) and `Density` (`Compact`, `Standard`, `Spacious`), and the `SystemSettings` fields `roundness` and `density`, serialized as `roundness` and `density`. `compose` takes them from COSMIC; they are `None` on every other desktop and platform.
+- `ConfigValues::cosmic_radius_m` and `ConfigValues::cosmic_interface_density`, serialized as `cosmicRadiusM` and `cosmicInterfaceDensity`, and the COSMIC files they come from in `raw::files`.
 
 ### Changed
 

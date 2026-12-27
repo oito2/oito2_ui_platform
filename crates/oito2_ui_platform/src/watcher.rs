@@ -16,9 +16,11 @@
 //! The watcher handle shared by the platform watchers.
 //!
 //! A platform watcher runs the system's change notifications on a thread of
-//! its own and sends an event for each one. An emitter thread waits for a
-//! pause in those events, reads the settings again and calls the callback
-//! only when they differ from the last ones it saw.
+//! its own and sends an event for each one. An emitter thread reads the
+//! settings and calls the callback with them once the notifications are
+//! attached; then it waits for a pause in the events, reads the settings
+//! again and calls the callback only when they differ from the last ones it
+//! reported.
 
 // No platform watcher starts a `SettingsWatcher` on the other systems' builds
 // of this version; the emitter is still compiled and tested there.
@@ -47,22 +49,24 @@ pub(crate) enum Event {
 
 /// Reads the current settings.
 pub(crate) type Read = Box<dyn Fn() -> RawSettings + Send>;
-/// Receives the settings after each change.
+/// Receives the current settings and then the settings after each change.
 pub(crate) type OnChange = Box<dyn Fn(&RawSettings) + Send>;
 /// Stops the thread of a platform watcher.
 pub(crate) type StopSource = Box<dyn FnOnce() + Send + Sync>;
 
 /// Watches the system settings in the background and calls its callback with
-/// the new [`RawSettings`] after each change, until it is dropped.
+/// the current [`RawSettings`] and then with the new ones after each change,
+/// until it is dropped.
 ///
-/// Created by [`watch`](crate::watch). A burst of changes produces one
-/// callback, 150 ms after the last change, and only when the settings read
-/// then differ from the ones of the previous callback (or, for the first
-/// callback, from the ones read when the watcher started). The callback runs
-/// on a thread of the watcher.
+/// Created by [`watch`](crate::watch). The first callback always comes, with
+/// the settings read once the change notifications are attached, so no change
+/// is lost in between. After it, a burst of changes produces one callback,
+/// 150 ms after the last change, and only when the settings read then differ
+/// from the ones of the previous callback. The callback runs on a thread of
+/// the watcher.
 ///
-/// Dropping the watcher stops its threads and waits for them; a callback in
-/// progress finishes first. Dropping it from inside its own callback stops it
+/// Dropping the watcher stops its threads and waits for them; the first
+/// callback or a callback in progress finishes first. Dropping it from inside its own callback stops it
 /// without waiting.
 #[must_use = "the watcher stops when dropped"]
 pub struct SettingsWatcher {
@@ -73,35 +77,31 @@ pub struct SettingsWatcher {
 }
 
 impl SettingsWatcher {
-    /// Reads the settings once as the reference, starts the emitter thread,
-    /// then starts the platform watcher with `source`, which receives the
-    /// sender of the change events and returns the function that stops it
-    /// and its thread.
+    /// Starts the platform watcher with `source`, which receives the sender
+    /// of the change events and returns, once its notifications are attached,
+    /// the function that stops it and its thread; then starts the emitter
+    /// thread, which reads and reports the current settings first.
     pub(crate) fn start(
         read: Read,
         on_change: OnChange,
         debounce: Duration,
         source: impl FnOnce(Sender<Event>) -> Result<(StopSource, JoinHandle<()>)>,
     ) -> Result<Self> {
-        let last = read();
         let (events, received) = mpsc::channel();
+        let (stop, handle) = source(events.clone())?;
+        // Dropped on an error below, which stops the platform watcher.
+        let mut watcher = Self {
+            stop_source: Some(stop),
+            source: Some(handle),
+            events,
+            emitter: None,
+        };
         let emitter = thread::Builder::new()
             .name("oito2-platform-emit".into())
-            .spawn(move || emit(&received, last, &read, &on_change, debounce))
+            .spawn(move || emit(&received, &read, &on_change, debounce))
             .map_err(|error| Error::Internal(format!("could not start the emitter: {error}")))?;
-        match source(events.clone()) {
-            Ok((stop, handle)) => Ok(Self {
-                stop_source: Some(stop),
-                source: Some(handle),
-                events,
-                emitter: Some(emitter),
-            }),
-            Err(error) => {
-                let _ = events.send(Event::Stop);
-                let _ = emitter.join();
-                Err(error)
-            }
-        }
+        watcher.emitter = Some(emitter);
+        Ok(watcher)
     }
 }
 
@@ -131,16 +131,12 @@ fn join(handle: Option<JoinHandle<()>>) {
     }
 }
 
-/// The emitter loop: after each change, waits until no event arrives for
-/// `debounce`, reads the settings and calls `on_change` when they differ from
-/// `last`. Returns on [`Event::Stop`] or when every sender is gone.
-fn emit(
-    events: &Receiver<Event>,
-    mut last: RawSettings,
-    read: &Read,
-    on_change: &OnChange,
-    debounce: Duration,
-) {
+/// The emitter loop: reads the settings and calls `on_change` with them; then,
+/// after each change, waits until no event arrives for `debounce`, reads the
+/// settings and calls `on_change` when they differ from the last ones. Returns on [`Event::Stop`] or when every sender is gone.
+fn emit(events: &Receiver<Event>, read: &Read, on_change: &OnChange, debounce: Duration) {
+    let mut last = read();
+    on_change(&last);
     while let Ok(Event::Changed) = events.recv() {
         loop {
             match events.recv_timeout(debounce) {
@@ -203,6 +199,8 @@ mod tests {
     #[test]
     fn reports_a_burst_once_and_only_real_changes() {
         let (watcher, events, desktop, received) = fake();
+        let first = received.recv_timeout(Duration::from_secs(2)).unwrap();
+        assert_eq!(first.xdg_current_desktop.as_deref(), Some("GNOME"));
         events.send(Event::Changed).unwrap();
         assert!(received.recv_timeout(Duration::from_millis(300)).is_err());
 
@@ -228,13 +226,40 @@ mod tests {
             let _ = done.send(());
         });
         finished.recv_timeout(Duration::from_secs(2)).unwrap();
-        assert!(received.recv().is_err());
+        // Only the settings of the start were reported.
+        assert_eq!(received.iter().count(), 1);
     }
 
     #[test]
-    fn a_failing_platform_part_stops_the_emitter() {
+    fn reports_a_change_made_while_starting() {
+        let desktop = Arc::new(Mutex::new("GNOME"));
+        let current = desktop.clone();
+        let read: Read = Box::new(move || {
+            let mut raw = RawSettings::default();
+            raw.xdg_current_desktop = Some((*current.lock().unwrap()).to_owned());
+            raw
+        });
+        let (sent, received) = mpsc::channel();
+        let on_change: OnChange = Box::new(move |raw| {
+            let _ = sent.send(raw.clone());
+        });
+        // The change happens before the notifications are attached, so no
+        // event reports it.
+        let watcher = SettingsWatcher::start(read, on_change, DEBOUNCE, |_| {
+            *desktop.lock().unwrap() = "KDE";
+            let stop: StopSource = Box::new(|| {});
+            Ok((stop, thread::spawn(|| {})))
+        })
+        .unwrap();
+        let raw = received.recv_timeout(Duration::from_secs(2)).unwrap();
+        assert_eq!(raw.xdg_current_desktop.as_deref(), Some("KDE"));
+        drop(watcher);
+    }
+
+    #[test]
+    fn a_failing_platform_part_reports_nothing() {
         let read: Read = Box::new(RawSettings::default);
-        let on_change: OnChange = Box::new(|_| {});
+        let on_change: OnChange = Box::new(|_| panic!("reported without a watcher"));
         let result = SettingsWatcher::start(read, on_change, DEBOUNCE, |_| {
             Err(Error::Unsupported("test".into()))
         });

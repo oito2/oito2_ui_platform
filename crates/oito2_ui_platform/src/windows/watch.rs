@@ -29,8 +29,8 @@ use windows::UI::ViewManagement::{AccessibilitySettings, UISettings};
 use crate::watcher::{DEBOUNCE, Event, SettingsWatcher, StopSource};
 use crate::{Error, RawSettings, Result};
 
-/// Watches the Windows settings and calls `on_change` with the new settings
-/// after each change.
+/// Watches the Windows settings and calls `on_change` with the
+/// current settings and then with the new ones after each change.
 pub fn watch(on_change: impl Fn(&RawSettings) + Send + 'static) -> Result<SettingsWatcher> {
     SettingsWatcher::start(
         Box::new(super::read),

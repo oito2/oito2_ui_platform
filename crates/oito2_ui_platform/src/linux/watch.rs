@@ -33,8 +33,8 @@ use oito2_ui_core::raw::GSETTINGS_KEYS;
 use crate::watcher::{DEBOUNCE, Event, OnChange, Read, SettingsWatcher, StopSource};
 use crate::{Error, RawSettings, Result};
 
-/// Watches every Linux settings store and calls `on_change` with the new
-/// settings after each change.
+/// Watches every Linux settings store and calls `on_change` with the
+/// current settings and then with the new ones after each change.
 pub fn watch(on_change: impl Fn(&RawSettings) + Send + 'static) -> Result<SettingsWatcher> {
     start(
         super::config_home(),
@@ -162,7 +162,8 @@ fn watch_gsettings(notify: &Rc<dyn Fn()>) -> Vec<gio::Settings> {
 ///
 /// A configuration directory that doesn't exist yet (a desktop writes it the
 /// first time a setting leaves its default) is waited for through a monitor
-/// on its nearest existing ancestor inside `home`. When the next directory on
+/// on its nearest existing ancestor, which is outside `home` when `home` itself
+/// is missing. When the next directory on
 /// the way appears, or a monitored directory is deleted, every monitor is
 /// rebuilt and `notify` runs, so files written together with their directory
 /// are read too.
@@ -247,7 +248,7 @@ impl FileWatch {
                     rearm.clone(),
                 ));
                 watched.push((directory, links));
-            } else if let Some((ancestor, child)) = nearest_existing(&self.home, &directory) {
+            } else if let Some((ancestor, child)) = nearest_existing(&directory) {
                 match waiting.iter_mut().find(|(dir, _)| *dir == ancestor) {
                     Some((_, children)) if children.contains(&child) => {}
                     Some((_, children)) => children.push(child),
@@ -294,15 +295,11 @@ impl Drop for FileWatch {
     }
 }
 
-/// Returns the nearest ancestor of the missing `directory` that exists inside
-/// `home` (or is `home`), with the name of its child on the way to
-/// `directory`; `None` when `home` doesn't exist or `directory` is outside it.
-fn nearest_existing(home: &Path, directory: &Path) -> Option<(PathBuf, OsString)> {
+/// Returns the nearest ancestor of the missing `directory` that exists, with
+/// the name of its child on the way to `directory`, or `None` without one.
+fn nearest_existing(directory: &Path) -> Option<(PathBuf, OsString)> {
     let mut child = directory;
     while let Some(parent) = child.parent() {
-        if !parent.starts_with(home) {
-            return None;
-        }
         if parent.is_dir() {
             return Some((parent.to_path_buf(), child.file_name()?.to_os_string()));
         }
@@ -444,6 +441,8 @@ fn watch_portal(notify: &Rc<dyn Fn()>) -> Option<(gio::DBusConnection, gio::Sign
 mod tests {
     use std::sync::mpsc::Receiver;
 
+    use oito2_ui_core::raw::files;
+
     use super::*;
 
     /// Creates an empty temporary configuration directory for one test.
@@ -468,6 +467,8 @@ mod tests {
             let _ = sent.send(raw.clone());
         });
         let watcher = start(Some(home.to_path_buf()), read, on_change, DEBOUNCE).unwrap();
+        let first = received.recv_timeout(DEADLINE).unwrap();
+        assert_eq!(first.config, crate::config::read_config(home));
         (watcher, received)
     }
 
@@ -636,19 +637,66 @@ mod tests {
     }
 
     #[test]
-    fn nearest_existing_stops_inside_home() {
+    fn nearest_existing_climbs_to_an_existing_directory() {
         let home = temp_home("nearest");
         let missing = home.join("a/b/c");
         assert_eq!(
-            nearest_existing(&home, &missing),
+            nearest_existing(&missing),
             Some((home.clone(), OsString::from("a")))
         );
         std::fs::create_dir_all(home.join("a")).unwrap();
         assert_eq!(
-            nearest_existing(&home, &missing),
+            nearest_existing(&missing),
             Some((home.join("a"), OsString::from("b")))
         );
-        assert_eq!(nearest_existing(&home.join("absent"), &missing), None);
+        assert_eq!(nearest_existing(Path::new("relative")), None);
+        let _ = std::fs::remove_dir_all(home);
+    }
+
+    #[test]
+    fn waits_for_a_missing_configuration_home() {
+        let parent = temp_home("missing-home");
+        let home = parent.join("user/.config");
+        let (watcher, received) = watch_home(&home);
+
+        std::fs::create_dir_all(&home).unwrap();
+        std::fs::write(home.join("kdeglobals"), "[General]\nAccentColor=1,2,3\n").unwrap();
+        let raw = received.recv_timeout(DEADLINE).unwrap();
+        assert_eq!(raw.config.kde_accent_color.as_deref(), Some("#010203"));
+
+        // Deleted and created again, it is watched again.
+        std::fs::remove_dir_all(&home).unwrap();
+        let raw = received.recv_timeout(DEADLINE).unwrap();
+        assert_eq!(raw.config.kde_accent_color, None);
+        std::fs::create_dir_all(&home).unwrap();
+        std::fs::write(home.join("kdeglobals"), "[General]\nAccentColor=4,5,6\n").unwrap();
+        let raw = received.recv_timeout(DEADLINE).unwrap();
+        assert_eq!(raw.config.kde_accent_color.as_deref(), Some("#040506"));
+
+        drop(watcher);
+        let _ = std::fs::remove_dir_all(parent);
+    }
+
+    #[test]
+    fn reports_the_cosmic_roundness_and_density() {
+        let home = temp_home("cosmic");
+        let (watcher, received) = watch_home(&home);
+        let write = |relative: &str, content: &str| {
+            let path = home.join(relative);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, content).unwrap();
+        };
+        write(files::COSMIC_DARK_RADII, "(radius_m: (8.0, 8.0))");
+        let raw = received.recv_timeout(DEADLINE).unwrap();
+        assert_eq!(raw.config.cosmic_radius_m.as_deref(), Some("8.0"));
+        write(files::COSMIC_DENSITY, "Compact");
+        let raw = received.recv_timeout(DEADLINE).unwrap();
+        assert_eq!(
+            raw.config.cosmic_interface_density.as_deref(),
+            Some("Compact")
+        );
+
+        drop(watcher);
         let _ = std::fs::remove_dir_all(home);
     }
 

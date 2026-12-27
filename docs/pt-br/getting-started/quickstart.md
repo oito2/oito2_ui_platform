@@ -53,8 +53,8 @@ fn main() -> Result<(), oito2_ui_platform::Error> {
 }
 ```
 
-- O callback roda numa thread do observador, uma vez por rajada de mudanças e só quando os valores mudaram.
-- O observador não informa os valores iniciais: leia-os antes com `read_raw_settings`.
+- O primeiro callback traz as configurações atuais, então não é preciso lê-las antes.
+- Depois dele, o callback roda uma vez por rajada de mudanças e só quando os valores mudaram. Ele sempre roda numa thread do observador.
 - No macOS as mudanças chegam pelo run loop principal do aplicativo (todo aplicativo AppKit, inclusive winit e Tauri, roda um).
 
 ## Usar só as regras

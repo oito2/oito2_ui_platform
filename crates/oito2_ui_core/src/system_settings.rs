@@ -157,8 +157,13 @@ impl SystemSettings {
     /// On native Windows and macOS the reduced motion is `Some(true)` or `None`,
     /// never `Some(false)`.
     ///
-    /// The roundness and the density are always `None`: no store is read for
-    /// them.
+    /// The roundness and the density come from COSMIC alone and are `None` on
+    /// every other desktop and platform. The roundness follows the `radius_m`
+    /// of its active theme: less than 0.5 away from 16 is
+    /// [`Roundness::Round`], less than 0.5 away from 8 is
+    /// [`Roundness::SlightlyRound`] and any other number is
+    /// [`Roundness::Square`]. The density is the `Compact`, `Standard` or
+    /// `Spacious` of its `interface_density`.
     pub fn compose(raw: &RawSettings, platform: Platform) -> Self {
         let environment = if platform.is_linux() && platform.is_desktop_native() {
             Some(DesktopEnvironment::detect(
@@ -170,6 +175,7 @@ impl SystemSettings {
         };
         let fallback = Self::fallback(platform, environment);
         let layout = environment.and_then(|environment| button_layout(raw, environment));
+        let cosmic = (environment == Some(DesktopEnvironment::Cosmic)).then_some(&raw.config);
         Self {
             platform,
             desktop_environment: environment,
@@ -201,9 +207,35 @@ impl SystemSettings {
                 None => raw.system_text_scale_factor,
             },
             cursor_size: environment.and_then(|environment| linux_cursor_size(raw, environment)),
-            roundness: None,
-            density: None,
+            roundness: cosmic
+                .and_then(|config| cosmic_roundness(config.cosmic_radius_m.as_deref()?)),
+            density: cosmic
+                .and_then(|config| cosmic_density(config.cosmic_interface_density.as_deref()?)),
         }
+    }
+}
+
+/// The roundness COSMIC's `radius_m` stands for, or `None` when it isn't a
+/// number.
+fn cosmic_roundness(radius: &str) -> Option<Roundness> {
+    let radius: f64 = radius.trim().parse().ok()?;
+    if (radius - 16.0).abs() < 0.5 {
+        Some(Roundness::Round)
+    } else if (radius - 8.0).abs() < 0.5 {
+        Some(Roundness::SlightlyRound)
+    } else {
+        Some(Roundness::Square)
+    }
+}
+
+/// The density COSMIC's `interface_density` names, or `None` for any other
+/// content.
+fn cosmic_density(density: &str) -> Option<Density> {
+    match density.trim() {
+        "Compact" => Some(Density::Compact),
+        "Standard" => Some(Density::Standard),
+        "Spacious" => Some(Density::Spacious),
+        _ => None,
     }
 }
 

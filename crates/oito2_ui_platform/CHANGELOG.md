@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- On COSMIC the corner roundness (`corner_radii` of the active theme) and the interface density are read and watched.
+
 ### Changed
 
+- **Breaking:** `watch` calls its callback with the current settings when it starts, and then after each change; it used to report only the changes. There is no need to read the settings before watching them.
 - `read_system_settings` gives `reduce_motion` as `None` instead of `Some(false)` on Windows and macOS when the user doesn't ask for reduced motion.
 - **Breaking:** `foundation::DecorationMode` is now `foundation::WindowFrame`; the old name is the decoration mode of the specification (see the `oito2_ui_core` changelog).
 - **Breaking:** the re-exported `SystemSettings` gains `roundness` and `density`, and `foundation::Density` is now `foundation::InputDensity` (see the `oito2_ui_core` changelog).
@@ -16,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The version jumps from 0.2 to 0.8: until 1.0.0 the minor version is the one of the OITO2 UI specification the crate implements. While 0.8.0 is in pre-release the API may change between alphas, so pin the exact version.
 - License: GPL-3.0-or-later instead of GPL-3.0-only.
 - The `serde` feature needs `serde` 1.0.230 or later; 1.0.229 was yanked.
+
+### Fixed
+
+- A change made while `watch` was starting could go unreported until the next one.
+- On Linux, `watch` sees the configuration files when the configuration home (`$XDG_CONFIG_HOME`, or `~/.config`) is created after it starts, or is deleted and created again.
+- On Xfce, properties with a `>` in the value, or with their attributes on several lines, are read.
 
 ## [0.2.0] - 2026-12-01
 

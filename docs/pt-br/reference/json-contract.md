@@ -45,6 +45,8 @@ Com a feature `serde`, os tipos são serializados no JSON que os plugins Tauri d
     "cosmicShowMinimize": null,
     "cosmicShowMaximize": null,
     "cosmicIsDark": null,
+    "cosmicRadiusM": null,
+    "cosmicInterfaceDensity": null,
     "kdeAnimationDurationFactor": null,
     "kdeForceFontDpi": null,
     "kdeCursorSize": null,

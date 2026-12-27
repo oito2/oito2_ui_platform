@@ -2,7 +2,7 @@
 
 # oito2_ui_platform
 
-Reads and watches the desktop settings the oito2 user interfaces follow: window button layout, accent color, high contrast, light or dark scheme, reduced motion, text scale and cursor size, on Linux, Windows and macOS.
+Reads and watches the desktop settings the oito2 user interfaces follow: window button layout, accent color, high contrast, light or dark scheme, reduced motion, text scale, cursor size, corner roundness and density, on Linux, Windows and macOS.
 
 Part of [OITO2 UI Platform](https://github.com/oito2/oito2_ui_platform). The values are composed with the rules of [`oito2_ui_core`](https://crates.io/crates/oito2_ui_core), re-exported as `oito2_ui_platform::foundation`. This crate replaces `oito2_settings`.
 
@@ -21,10 +21,10 @@ fn main() -> Result<(), oito2_ui_platform::Error> {
     let settings = oito2_ui_platform::read_system_settings();
     println!("{:?} {:?}", settings.desktop_environment, settings.color_scheme);
 
-    // Every change, from a background thread, until the watcher is dropped.
+    // The current settings and every change, from a background thread, until the watcher is dropped.
     let _watcher = oito2_ui_platform::watch(|raw| {
         let settings = SystemSettings::compose(raw, Platform::current());
-        println!("changed: {settings:?}");
+        println!("{settings:?}");
     })?;
     std::thread::park();
     Ok(())

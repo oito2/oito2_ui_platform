@@ -112,3 +112,16 @@ No Linux, em pixels lógicos; tamanhos 0 ou menores são o padrão do tema de cu
 | LXQt | `cursor_size` do `lxqt/session.conf` |
 
 Nos demais: `None`.
+
+## Arredondamento e densidade
+
+Só do COSMIC; `None` nos demais desktops e plataformas.
+
+| `radius_m` do tema ativo do COSMIC | `roundness` |
+|---|---|
+| a menos de 0,5 de 16 | `Round` |
+| a menos de 0,5 de 8 | `SlightlyRound` |
+| qualquer outro número | `Square` |
+| ausente | `None` |
+
+`density` é o `Compact`, `Standard` ou `Spacious` de `com.system76.CosmicTk/v1/interface_density`; qualquer outro conteúdo vira `None`.

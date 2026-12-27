@@ -14,8 +14,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 //! Prints what this machine's settings stores hold and the system settings
-//! composed from them, then, with the `watch` feature, prints the settings
-//! again after each change until interrupted:
+//! composed from them. With the `watch` feature, prints them again after each
+//! change until interrupted:
 //! `cargo run -p oito2_ui_platform --example print_settings --features watch`.
 
 use oito2_ui_platform::{Platform, RawSettings, SystemSettings};
@@ -27,19 +27,21 @@ fn print(raw: &RawSettings) {
     println!("SystemSettings:\n{settings:#?}");
 }
 
+#[cfg(not(feature = "watch"))]
 fn main() {
     print(&oito2_ui_platform::read_raw_settings());
-    #[cfg(feature = "watch")]
+}
+
+#[cfg(feature = "watch")]
+fn main() {
+    // The first callback brings the current settings.
     match oito2_ui_platform::watch(|raw| {
-        println!("\n--- changed ---");
         print(raw);
+        println!("\nWatching for changes; press Ctrl+C to stop.\n");
     }) {
-        Ok(_watcher) => {
-            println!("\nWatching for changes; press Ctrl+C to stop.");
-            loop {
-                std::thread::park();
-            }
-        }
+        Ok(_watcher) => loop {
+            std::thread::park();
+        },
         Err(error) => eprintln!("cannot watch the settings: {error}"),
     }
 }

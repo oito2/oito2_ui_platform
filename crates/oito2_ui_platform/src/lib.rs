@@ -28,8 +28,8 @@
 //! can't be read leaves its values empty, so the composition falls back to
 //! the desktop's defaults.
 //!
-//! With the `watch` feature, [`watch`] reports every change of the settings
-//! from a background thread, on Linux, Windows and macOS.
+//! With the `watch` feature, [`watch`] reports the current settings and then
+//! every change from a background thread, on Linux, Windows and macOS.
 
 #![deny(missing_docs)]
 #![doc(
@@ -83,9 +83,9 @@ pub fn read_system_settings() -> SystemSettings {
 }
 
 /// Watches the settings of the running platform and calls `on_change` with
-/// the new [`RawSettings`] after each change, from a thread of the returned
-/// [`SettingsWatcher`], until the watcher is dropped. Read the settings once
-/// with [`read_raw_settings`] for their value before the first change.
+/// the current [`RawSettings`] and then with the new ones after each change,
+/// from a thread of the returned [`SettingsWatcher`], until the watcher is
+/// dropped.
 ///
 /// On Linux it watches GSettings, the configuration files and the settings
 /// portal, on a GLib main context of its own: it needs no main loop from the

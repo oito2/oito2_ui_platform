@@ -112,3 +112,16 @@ On Linux, in logical pixels; sizes of 0 or less are the cursor theme's default a
 | LXQt | `cursor_size` of `lxqt/session.conf` |
 
 Elsewhere: `None`.
+
+## Roundness and Density
+
+From COSMIC alone; `None` on every other desktop and platform.
+
+| `radius_m` of the active COSMIC theme | `roundness` |
+|---|---|
+| less than 0.5 away from 16 | `Round` |
+| less than 0.5 away from 8 | `SlightlyRound` |
+| any other number | `Square` |
+| missing | `None` |
+
+`density` is the `Compact`, `Standard` or `Spacious` of `com.system76.CosmicTk/v1/interface_density`; anything else is `None`.

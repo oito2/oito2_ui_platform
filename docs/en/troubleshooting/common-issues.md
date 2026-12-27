@@ -20,9 +20,9 @@ Inside the sandbox, GSettings and the configuration files of the host are not vi
 
 ## Linux: a change isn't reported
 
-A configuration directory that doesn't exist yet (for example `~/.config/cosmic/com.system76.CosmicTheme.Mode/v1` on a fresh account) is waited for, and a deleted one is watched again when it comes back. The configuration home itself (`$XDG_CONFIG_HOME`, or `~/.config`) must exist when the watcher starts: when it is missing, or deleted later, file changes are reported only after the watcher is created again. GSettings and portal changes are reported either way.
+A configuration directory that doesn't exist yet (for example `~/.config/cosmic/com.system76.CosmicTheme.Mode/v1` on a fresh account) is waited for, and a deleted one is watched again when it comes back. The same goes for the configuration home itself (`$XDG_CONFIG_HOME`, or `~/.config`). A relative `XDG_CONFIG_HOME` is ignored, and `~/.config` is used instead.
 
-## macOS: `watch` reports nothing
+## macOS: `watch` reports no changes
 
 The notifications arrive through the application's main run loop. A command-line program (such as the `print_settings` example) doesn't run one; an AppKit application — winit, Iced or Tauri — does.
 
