@@ -666,6 +666,24 @@ mod motion_text_scale_and_cursor {
             assert_eq!(compose(os, false, Some(false)), Some(false));
         }
     }
+
+    #[test]
+    fn touch_systems_and_the_web_always_answer_reduced_motion() {
+        for os in OperatingSystem::ALL {
+            for is_web in [false, true] {
+                let platform = Platform::new(os, is_web);
+                if platform.is_desktop_native() {
+                    continue;
+                }
+                let mut raw = RawSettings::default();
+                let settings = SystemSettings::compose(&raw, platform);
+                assert_eq!(settings.reduce_motion, Some(false), "{platform:?}");
+                raw.system_reduce_motion = Some(true);
+                let settings = SystemSettings::compose(&raw, platform);
+                assert_eq!(settings.reduce_motion, Some(true), "{platform:?}");
+            }
+        }
+    }
 }
 
 mod roundness_and_density {

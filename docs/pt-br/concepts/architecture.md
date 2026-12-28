@@ -30,9 +30,9 @@ oito2_ui_platform/
 │   │   └── tests/             # conformance.rs, compose.rs, vectors/ (copied from oito2_ui)
 │   └── oito2_ui_platform/
 │       ├── src/               # lib, error, color, parsers, config, watcher,
-│       │                      # linux/{gsettings, portal, watch}, windows/{mod, watch}, macos/{mod, watch}
+│       │                      # linux/{gsettings, portal, watch, conformance}, windows/{mod, watch}, macos/{mod, watch}
 │       ├── examples/          # print_settings.rs
-│       └── tests/             # read.rs
+│       └── tests/             # read.rs, vectors/ (copied from oito2_ui)
 ├── tools/                     # sync-conformance.sh
 ├── .github/workflows/         # ci.yml, conformance.yml, release.yml
 └── docs/                      # en/, pt-br/ and img/ (header, icon, social preview)

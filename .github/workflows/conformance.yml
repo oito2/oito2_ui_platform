@@ -1,13 +1,13 @@
 name: Conformance
 
-# Checks the copy of the OITO2 UI conformance vectors in
-# crates/oito2_ui_core/tests/vectors:
-#   - on every push and pull request, the copy equals the release tag that its
-#     source.json names, so nobody edits a vector by hand;
-#   - every week and on demand, it also equals the vectors of the newest
+# Checks the copies of the OITO2 UI conformance vectors in
+# crates/oito2_ui_core/tests/vectors and crates/oito2_ui_platform/tests/vectors:
+#   - on every push and pull request, the copies equal the release tag that the
+#     source.json of oito2_ui_core names, so nobody edits a vector by hand;
+#   - every week and on demand, they also equal the vectors of the newest
 #     release. A failure there means the specification moved: run
 #     tools/sync-conformance.sh with the new tag and port the change.
-# The vectors themselves run with the tests of oito2_ui_core.
+# The vectors themselves run with the tests of the crates.
 
 on:
   push:
@@ -31,6 +31,7 @@ defaults:
 
 env:
   VECTORS: crates/oito2_ui_core/tests/vectors
+  PLATFORM_VECTORS: crates/oito2_ui_platform/tests/vectors
 
 jobs:
   vectors:
@@ -52,8 +53,8 @@ jobs:
       - name: The copy equals its release
         run: |
           tools/sync-conformance.sh target/oito2_ui "$(jq -r .tag "$VECTORS/source.json")"
-          git add --intent-to-add "$VECTORS"
-          git diff --exit-code -- "$VECTORS"
+          git add --intent-to-add "$VECTORS" "$PLATFORM_VECTORS"
+          git diff --exit-code -- "$VECTORS" "$PLATFORM_VECTORS"
       # index.json and source.json change with every release; only the suites
       # tell whether a rule moved.
       - name: The newest release has the same suites
@@ -62,5 +63,5 @@ jobs:
           newest="$(git -C target/oito2_ui tag --list 'v*' --sort=-version:refname \
             | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !found { print; found = 1 }')"
           tools/sync-conformance.sh target/oito2_ui "$newest"
-          git diff --exit-code -- "$VECTORS" \
+          git diff --exit-code -- "$VECTORS" "$PLATFORM_VECTORS" \
             ":(exclude)$VECTORS/index.json" ":(exclude)$VECTORS/source.json"

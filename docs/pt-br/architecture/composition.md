@@ -80,7 +80,7 @@ No Linux, verdadeiro quando alguma fonte pede, falso quando uma fonte não pede,
 | KDE | `AnimationDurationFactor` do `kdeglobals` igual a 0 (sem o fator vale a velocidade padrão do KDE, então o KDE nunca é `None`) |
 | Xfce, LXQt, COSMIC | nenhuma: só o portal |
 
-No Windows e no macOS nativos: verdadeiro quando `raw.system_reduce_motion` é verdadeiro, `None` caso contrário. Nos demais: `raw.system_reduce_motion`.
+No Windows e no macOS nativos: verdadeiro quando `raw.system_reduce_motion` é verdadeiro, `None` caso contrário. Nos demais (sistemas de toque e web): `raw.system_reduce_motion`, ou falso quando nada é informado.
 
 ## Escala de texto
 

@@ -293,7 +293,7 @@ dependencies = [
 
 [[package]]
 name = "oito2_ui_core"
-version = "0.8.0-alpha.1"
+version = "0.9.0-alpha.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -302,7 +302,7 @@ dependencies = [
 
 [[package]]
 name = "oito2_ui_platform"
-version = "0.8.0-alpha.1"
+version = "0.9.0-alpha.1"
 dependencies = [
  "block2",
  "gio",

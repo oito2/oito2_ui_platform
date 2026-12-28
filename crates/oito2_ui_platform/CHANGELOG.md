@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0-alpha.1] - 2026-12-28
+
+### Changed
+
+- Implements the OITO2 UI specification 0.9 and is tested against its new vectors for the system settings. While 0.9.0 is in pre-release the API may change between alphas, so pin the exact version.
+- The re-exported `compose` never gives `reduce_motion` as `None` on touch systems and the web (see the `oito2_ui_core` changelog). What is read on Linux, Windows and macOS doesn't change.
+
 ## [0.8.0-alpha.1] - 2026-12-27
 
 ### Added
@@ -70,7 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `examples/print_settings.rs`, which with the `watch` feature also prints every change.
 - `watch` and `SettingsWatcher` (feature `watch`), on Linux, Windows and macOS. Linux: GSettings signals, file monitors on the configuration directories and the portal's `SettingChanged` signal on a GLib main context of the watcher's own thread, so no application main loop is needed; one callback per burst of changes (150 ms debounce), only when the settings differ; stops on drop. Windows: the `UISettings.ColorValuesChanged` and `AccessibilitySettings.HighContrastChanged` events. macOS: the `NSSystemColorsDidChangeNotification`, `AppleInterfaceThemeChangedNotification` (distributed) and `NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification` notifications, delivered through the application's main run loop. Other platforms return `Error::Unsupported`.
 
-[Unreleased]: https://github.com/oito2/oito2_ui_platform/compare/v0.8.0-alpha.1...HEAD
+[Unreleased]: https://github.com/oito2/oito2_ui_platform/compare/v0.9.0-alpha.1...HEAD
+[0.9.0-alpha.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.8.0-alpha.1...v0.9.0-alpha.1
 [0.8.0-alpha.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.2.0...v0.8.0-alpha.1
 [0.2.0]: https://github.com/oito2/oito2_ui_platform/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.1.0...v0.1.1

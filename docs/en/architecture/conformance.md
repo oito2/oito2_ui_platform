@@ -4,9 +4,9 @@
 
 # Conformance
 
-The [OITO2 UI specification](https://github.com/oito2/oito2_ui/tree/main/spec) defines the platform, window and color rules and comes with conformance vectors: inputs and the result every implementation must give for them. `oito2_ui_core` runs the suites of the rules it implements.
+The [OITO2 UI specification](https://github.com/oito2/oito2_ui/tree/main/spec) defines the platform, window and color rules and comes with conformance vectors: inputs and the result every implementation must give for them. `oito2_ui_core` runs the suites of the pure rules, and `oito2_ui_platform` the one that starts from the contents of the system stores.
 
-`crates/oito2_ui_core/tests/vectors/` holds a copy of those suites from one release of the specification, its `index.json`, and `source.json` with the repository, tag and commit of the copy.
+`crates/oito2_ui_core/tests/vectors/` and `crates/oito2_ui_platform/tests/vectors/` hold a copy of those suites from one release of the specification. The first also has its `index.json`, and `source.json` with the repository, tag and commit of both copies.
 
 ## Tests
 
@@ -28,16 +28,18 @@ The [OITO2 UI specification](https://github.com/oito2/oito2_ui/tree/main/spec) d
 
 It also checks that the minor version of the crate is the one of the specification.
 
-The specification has no vectors for composing the settings read from the system or for the window decoration. Those rules are tested in `tests/compose.rs` and in `src/decoration_mode.rs`.
+`crates/oito2_ui_platform/src/linux/conformance.rs` runs the 108 cases of `platform/system-settings` on Linux: the configuration files of each case go through the file readers, the portal values through the parser of the portal reply, and the result through `SystemSettings::compose`. The session bus, GSettings and the Windows and macOS readers are not involved.
+
+The specification has no vectors for the window decoration; that rule is tested in `src/decoration_mode.rs`. `tests/compose.rs` has more cases for the composition.
 
 ## Updating the Vectors
 
 `tools/sync-conformance.sh` copies the suites from a clone of [oito2_ui](https://github.com/oito2/oito2_ui):
 
 ```bash
-tools/sync-conformance.sh ../oito2_ui v0.8.1
+tools/sync-conformance.sh ../oito2_ui v0.9.0
 ```
 
 ## Workflow
 
-`.github/workflows/conformance.yml` checks on every push and pull request that the copy equals the release it names. Every Monday at 06:00 UTC, and on demand, it also compares the suites with the newest release: a failure there means a rule changed, so copy the new vectors and port the change.
+`.github/workflows/conformance.yml` checks on every push and pull request that the copies equal the release they name. Every Monday at 06:00 UTC, and on demand, it also compares the suites with the newest release: a failure there means a rule changed, so copy the new vectors and port the change.

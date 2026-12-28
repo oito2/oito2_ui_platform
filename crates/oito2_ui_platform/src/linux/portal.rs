@@ -92,7 +92,7 @@ pub fn read() -> Appearance {
 /// Extracts the appearance values from a `ReadAll` reply, `(a{sa{sv}})`.
 /// The reply may hold the namespace once per portal backend; for each key the
 /// first backend that has it wins, as with `ReadOne`.
-fn appearance_of(reply: &glib::Variant) -> Appearance {
+pub(super) fn appearance_of(reply: &glib::Variant) -> Appearance {
     let Some(namespaces) = reply.try_child_value(0) else {
         return Appearance::default();
     };

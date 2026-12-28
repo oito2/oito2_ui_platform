@@ -80,7 +80,7 @@ On Linux, true when any source asks for it, false when a source states no such p
 | KDE | `AnimationDurationFactor` of `kdeglobals` equal to 0 (a missing factor is KDE's default speed, so KDE is never `None`) |
 | Xfce, LXQt, COSMIC | none: portal only |
 
-On native Windows and macOS: true when `raw.system_reduce_motion` is true, `None` otherwise. Elsewhere: `raw.system_reduce_motion`.
+On native Windows and macOS: true when `raw.system_reduce_motion` is true, `None` otherwise. Elsewhere (touch systems and the web): `raw.system_reduce_motion`, or false when nothing is reported.
 
 ## Text Scale Factor
 

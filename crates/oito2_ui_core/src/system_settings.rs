@@ -155,7 +155,8 @@ impl SystemSettings {
     /// `None` and everything else follows [`SystemSettings::fallback`].
     ///
     /// On native Windows and macOS the reduced motion is `Some(true)` or `None`,
-    /// never `Some(false)`.
+    /// never `Some(false)`. On touch systems and the web it is never `None`:
+    /// it is `Some(false)` when nothing is reported.
     ///
     /// The roundness and the density come from COSMIC alone and are `None` on
     /// every other desktop and platform. The roundness follows the `radius_m`
@@ -200,7 +201,9 @@ impl SystemSettings {
                 None if platform.is_desktop_native() => {
                     raw.system_reduce_motion.filter(|reduce| *reduce)
                 }
-                None => raw.system_reduce_motion,
+                // Touch systems and the web always report the preference, so
+                // no report means that nobody asked for it.
+                None => Some(raw.system_reduce_motion.unwrap_or(false)),
             },
             text_scale_factor: match environment {
                 Some(environment) => linux_text_scale_factor(raw, environment),

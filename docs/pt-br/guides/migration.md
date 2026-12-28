@@ -4,7 +4,7 @@
 
 # Migração do `oito2_foundation` e do `oito2_settings`
 
-O `oito2_ui_core` substitui o `oito2_foundation`, e o `oito2_ui_platform` substitui o `oito2_settings`. Os crates antigos param na 0.2.0; os novos começam na 0.8.0, cuja versão minor é a da especificação do [OITO2 UI](https://github.com/oito2/oito2_ui) que eles implementam. Este guia parte da 0.2.0; se você está na 0.1.x, leia também [a última seção](#para-quem-vem-da-01x).
+O `oito2_ui_core` substitui o `oito2_foundation`, e o `oito2_ui_platform` substitui o `oito2_settings`. Os crates antigos param na 0.2.0; os novos começam na 0.8.0-alpha.1, e a versão minor deles é a da especificação do [OITO2 UI](https://github.com/oito2/oito2_ui) que eles implementam. Este guia parte da 0.2.0; se você está na 0.1.x, leia também [a última seção](#para-quem-vem-da-01x).
 
 ## 1. Troque as dependências
 
@@ -15,7 +15,7 @@ O `oito2_ui_core` substitui o `oito2_foundation`, e o `oito2_ui_platform` substi
 
 ```toml
 [dependencies]
-oito2_ui_platform = { version = "=0.8.0-alpha.1", features = ["watch"] }
+oito2_ui_platform = { version = "=0.9.0-alpha.1", features = ["watch"] }
 ```
 
 - Fixe a versão exata com `=`: o Cargo trata uma alpha como compatível com a seguinte, mas a API pode mudar entre elas.
@@ -68,7 +68,7 @@ fn main() -> Result<(), oito2_ui_platform::Error> {
 
 ## 4. Confira os valores que mudaram
 
-- **`reduce_motion`** é `None` em vez de `Some(false)` no Windows e no macOS quando o usuário não pede movimento reduzido. Compare com `Some(true)`, ou use `unwrap_or(false)`.
+- **`reduce_motion`** é `None` em vez de `Some(false)` no Windows e no macOS quando o usuário não pede movimento reduzido, e `Some(false)` em vez de `None` nos sistemas de toque e na web quando nada é informado. Compare com `Some(true)`, ou use `unwrap_or(false)`.
 - **`SystemSettings`** ganha `roundness` e `density`, lidos do COSMIC e `None` nos demais.
 - **`RawSettings`** ganha `toolkit_accent`, que os leitores deixam `None`: um app com tema de toolkit o define antes do `compose`. `ConfigValues` ganha `cosmic_radius_m` e `cosmic_interface_density`.
 - **O JSON** ganha os campos opcionais correspondentes: `roundness`, `density`, `toolkitAccent`, `cosmicRadiusM` e `cosmicInterfaceDensity`. Um JSON sem eles continua carregando.

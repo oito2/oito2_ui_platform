@@ -4,7 +4,7 @@
 
 # Migrating from `oito2_foundation` and `oito2_settings`
 
-`oito2_ui_core` replaces `oito2_foundation`, and `oito2_ui_platform` replaces `oito2_settings`. The old crates stop at 0.2.0; the new ones start at 0.8.0, whose minor version is the one of the [OITO2 UI](https://github.com/oito2/oito2_ui) specification they implement. This guide starts from 0.2.0; from 0.1.x, read [the last section](#coming-from-01x) too.
+`oito2_ui_core` replaces `oito2_foundation`, and `oito2_ui_platform` replaces `oito2_settings`. The old crates stop at 0.2.0; the new ones start at 0.8.0-alpha.1, and their minor version is the one of the [OITO2 UI](https://github.com/oito2/oito2_ui) specification they implement. This guide starts from 0.2.0; from 0.1.x, read [the last section](#coming-from-01x) too.
 
 ## 1. Replace the Dependencies
 
@@ -15,7 +15,7 @@
 
 ```toml
 [dependencies]
-oito2_ui_platform = { version = "=0.8.0-alpha.1", features = ["watch"] }
+oito2_ui_platform = { version = "=0.9.0-alpha.1", features = ["watch"] }
 ```
 
 - Pin the exact version with `=`: Cargo treats one alpha as compatible with the next, but the API may change between them.
@@ -68,7 +68,7 @@ fn main() -> Result<(), oito2_ui_platform::Error> {
 
 ## 4. Check the Values That Changed
 
-- **`reduce_motion`** is `None` instead of `Some(false)` on Windows and macOS when the user doesn't ask for reduced motion. Compare with `Some(true)`, or use `unwrap_or(false)`.
+- **`reduce_motion`** is `None` instead of `Some(false)` on Windows and macOS when the user doesn't ask for reduced motion, and `Some(false)` instead of `None` on touch systems and the web when nothing is reported. Compare with `Some(true)`, or use `unwrap_or(false)`.
 - **`SystemSettings`** gains `roundness` and `density`, read from COSMIC and `None` elsewhere.
 - **`RawSettings`** gains `toolkit_accent`, which the readers leave `None`: an app with a toolkit theme sets it before `compose`. `ConfigValues` gains `cosmic_radius_m` and `cosmic_interface_density`.
 - **JSON** gains the matching optional fields: `roundness`, `density`, `toolkitAccent`, `cosmicRadiusM` and `cosmicInterfaceDensity`. JSON without them still loads.

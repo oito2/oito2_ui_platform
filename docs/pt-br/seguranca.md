@@ -8,7 +8,8 @@
 
 | Versão | Suportada |
 | ------ | --------- |
-| 0.8.x, incluindo pré-lançamentos | ✅ |
+| 0.9.x, incluindo pré-lançamentos | ✅ |
+| 0.8.x (só pré-lançamentos) | ❌ — atualize para a 0.9.x |
 | 0.2.x e anteriores (`oito2_foundation`, `oito2_settings`) | ❌ — substituídos por estes crates |
 
 ## Como reportar uma vulnerabilidade

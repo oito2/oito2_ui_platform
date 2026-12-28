@@ -16,6 +16,8 @@
 //! Linux sources: GSettings, the XDG desktop portal and the configuration
 //! files. Everything goes through GIO.
 
+#[cfg(test)]
+mod conformance;
 pub mod gsettings;
 pub mod portal;
 #[cfg(feature = "watch")]

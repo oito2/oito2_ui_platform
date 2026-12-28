@@ -57,10 +57,10 @@ cargo +1.90 check --workspace --all-targets --all-features --locked
 
 ## Conformance Vectors
 
-`crates/oito2_ui_core/tests/vectors/` is a copy of the vectors of one release of the specification, named in its `source.json`; never edit it by hand. To move to another release, run the script with a clone of [oito2_ui](https://github.com/oito2/oito2_ui) and the tag, port the changes and run the checks:
+`crates/*/tests/vectors/` hold a copy of the vectors of one release of the specification, named in `crates/oito2_ui_core/tests/vectors/source.json`; never edit them by hand. To move to another release, run the script with a clone of [oito2_ui](https://github.com/oito2/oito2_ui) and the tag, port the changes and run the checks:
 
 ```bash
-tools/sync-conformance.sh ../oito2_ui v0.8.1
+tools/sync-conformance.sh ../oito2_ui v0.9.0
 ```
 
 See [Conformance](docs/en/architecture/conformance.md) for the suites and the workflow.
