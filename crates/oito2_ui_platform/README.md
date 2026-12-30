@@ -10,7 +10,7 @@ Part of [OITO2 UI Platform](https://github.com/oito2/oito2_ui_platform). The val
 
 ```toml
 [dependencies]
-oito2_ui_platform = { version = "=0.9.0-alpha.1", features = ["watch"] }
+oito2_ui_platform = { version = "=0.10.0-alpha.1", features = ["watch"] }
 ```
 
 ```rust,no_run

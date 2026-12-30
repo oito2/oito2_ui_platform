@@ -37,7 +37,7 @@ The specification has no vectors for the window decoration; that rule is tested 
 `tools/sync-conformance.sh` copies the suites from a clone of [oito2_ui](https://github.com/oito2/oito2_ui):
 
 ```bash
-tools/sync-conformance.sh ../oito2_ui v0.9.0
+tools/sync-conformance.sh ../oito2_ui v0.10.0
 ```
 
 ## Workflow

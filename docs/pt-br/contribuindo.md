@@ -60,7 +60,7 @@ cargo +1.90 check --workspace --all-targets --all-features --locked
 `crates/*/tests/vectors/` guardam uma cópia dos vetores de uma versão da especificação, indicada em `crates/oito2_ui_core/tests/vectors/source.json`; nunca os edite à mão. Para passar a outra versão, rode o script com um clone do [oito2_ui](https://github.com/oito2/oito2_ui) e a tag, porte as mudanças e rode as verificações:
 
 ```bash
-tools/sync-conformance.sh ../oito2_ui v0.9.0
+tools/sync-conformance.sh ../oito2_ui v0.10.0
 ```
 
 Veja [Conformidade](architecture/conformance.md) para as suítes e o workflow.

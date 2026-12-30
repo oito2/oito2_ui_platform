@@ -63,8 +63,8 @@ sudo dnf install glib2-devel pkgconf-pkg-config
 Add the crates to a project:
 
 ```bash
-cargo add oito2_ui_platform@=0.9.0-alpha.1 --features watch   # readers, watcher and the re-exported foundation
-cargo add oito2_ui_core@=0.9.0-alpha.1                       # only the pure rules, no system dependency
+cargo add oito2_ui_platform@=0.10.0-alpha.1 --features watch   # readers, watcher and the re-exported foundation
+cargo add oito2_ui_core@=0.10.0-alpha.1                       # only the pure rules, no system dependency
 ```
 
 Or try them from a clone:

@@ -8,8 +8,8 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 0.9.x, pre-releases included | ✅ |
-| 0.8.x (pre-releases only) | ❌ — update to 0.9.x |
+| 0.10.x, pre-releases included | ✅ |
+| 0.8.x and 0.9.x (pre-releases only) | ❌ — update to 0.10.x |
 | 0.2.x and earlier (`oito2_foundation`, `oito2_settings`) | ❌ — replaced by these crates |
 
 ## Reporting a Vulnerability

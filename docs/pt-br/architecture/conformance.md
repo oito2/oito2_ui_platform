@@ -37,7 +37,7 @@ A especificação não tem vetores para a decoração da janela; essa regra é t
 `tools/sync-conformance.sh` copia as suítes de um clone do [oito2_ui](https://github.com/oito2/oito2_ui):
 
 ```bash
-tools/sync-conformance.sh ../oito2_ui v0.9.0
+tools/sync-conformance.sh ../oito2_ui v0.10.0
 ```
 
 ## Workflow

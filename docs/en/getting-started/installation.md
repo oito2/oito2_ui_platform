@@ -29,20 +29,20 @@ Windows and macOS need no system package.
 
 ```bash
 # Readers, watcher and the re-exported foundation (oito2_ui_platform::foundation)
-cargo add oito2_ui_platform@=0.9.0-alpha.1 --features watch
+cargo add oito2_ui_platform@=0.10.0-alpha.1 --features watch
 
 # Only the pure rules
-cargo add oito2_ui_core@=0.9.0-alpha.1
+cargo add oito2_ui_core@=0.10.0-alpha.1
 ```
 
 Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-oito2_ui_platform = { version = "=0.9.0-alpha.1", features = ["watch"] }
+oito2_ui_platform = { version = "=0.10.0-alpha.1", features = ["watch"] }
 ```
 
-0.9.0 is in pre-release: the API may still change from one alpha to the next, so pin the exact version with `=`. Until 1.0.0 the minor version is the one of the [OITO2 UI](https://github.com/oito2/oito2_ui) specification the crates implement.
+0.10.0 is in pre-release: the API may still change from one alpha to the next, so pin the exact version with `=`. Until 1.0.0 the minor version is the one of the [OITO2 UI](https://github.com/oito2/oito2_ui) specification the crates implement.
 
 These crates replace `oito2_foundation` (now `oito2_ui_core`) and `oito2_settings` (now `oito2_ui_platform`), published up to 0.2.0: see [Migration](../guides/migration.md).
 

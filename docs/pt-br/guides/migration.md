@@ -15,7 +15,7 @@ O `oito2_ui_core` substitui o `oito2_foundation`, e o `oito2_ui_platform` substi
 
 ```toml
 [dependencies]
-oito2_ui_platform = { version = "=0.9.0-alpha.1", features = ["watch"] }
+oito2_ui_platform = { version = "=0.10.0-alpha.1", features = ["watch"] }
 ```
 
 - Fixe a versão exata com `=`: o Cargo trata uma alpha como compatível com a seguinte, mas a API pode mudar entre elas.

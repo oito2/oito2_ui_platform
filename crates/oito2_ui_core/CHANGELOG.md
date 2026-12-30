@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0-alpha.1] - 2026-12-30
+
+### Changed
+
+- Implements the platform, window and contrast rules of the OITO2 UI specification 0.10, which are the ones of 0.9: the API and the behavior don't change. While 0.10.0 is in pre-release the API may change between alphas, so pin the exact version.
+
 ## [0.9.0-alpha.1] - 2026-12-28
 
 ### Changed
@@ -77,7 +83,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SystemSettings` with `fallback` and `compose`, the rules of `oito2_ui_settings` including the color scheme fallback per desktop.
 - Parity test against `tests/fixtures/foundation.json` and the composition cases of `oito2_uikit` and `oito2_ui_settings`.
 
-[Unreleased]: https://github.com/oito2/oito2_ui_platform/compare/v0.9.0-alpha.1...HEAD
+[Unreleased]: https://github.com/oito2/oito2_ui_platform/compare/v0.10.0-alpha.1...HEAD
+[0.10.0-alpha.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.9.0-alpha.1...v0.10.0-alpha.1
 [0.9.0-alpha.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.8.0-alpha.1...v0.9.0-alpha.1
 [0.8.0-alpha.1]: https://github.com/oito2/oito2_ui_platform/compare/v0.2.0...v0.8.0-alpha.1
 [0.2.0]: https://github.com/oito2/oito2_ui_platform/compare/v0.1.1...v0.2.0

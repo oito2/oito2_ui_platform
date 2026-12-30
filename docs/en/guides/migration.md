@@ -15,7 +15,7 @@
 
 ```toml
 [dependencies]
-oito2_ui_platform = { version = "=0.9.0-alpha.1", features = ["watch"] }
+oito2_ui_platform = { version = "=0.10.0-alpha.1", features = ["watch"] }
 ```
 
 - Pin the exact version with `=`: Cargo treats one alpha as compatible with the next, but the API may change between them.

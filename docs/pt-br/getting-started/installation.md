@@ -29,20 +29,20 @@ Windows e macOS não precisam de pacote de sistema.
 
 ```bash
 # Readers, watcher and the re-exported foundation (oito2_ui_platform::foundation)
-cargo add oito2_ui_platform@=0.9.0-alpha.1 --features watch
+cargo add oito2_ui_platform@=0.10.0-alpha.1 --features watch
 
 # Only the pure rules
-cargo add oito2_ui_core@=0.9.0-alpha.1
+cargo add oito2_ui_core@=0.10.0-alpha.1
 ```
 
 Ou no `Cargo.toml`:
 
 ```toml
 [dependencies]
-oito2_ui_platform = { version = "=0.9.0-alpha.1", features = ["watch"] }
+oito2_ui_platform = { version = "=0.10.0-alpha.1", features = ["watch"] }
 ```
 
-A 0.9.0 está em pré-lançamento: a API ainda pode mudar de uma alpha para a outra, então fixe a versão exata com `=`. Até a 1.0.0, a versão minor é a da especificação do [OITO2 UI](https://github.com/oito2/oito2_ui) que os crates implementam.
+A 0.10.0 está em pré-lançamento: a API ainda pode mudar de uma alpha para a outra, então fixe a versão exata com `=`. Até a 1.0.0, a versão minor é a da especificação do [OITO2 UI](https://github.com/oito2/oito2_ui) que os crates implementam.
 
 Estes crates substituem o `oito2_foundation` (agora `oito2_ui_core`) e o `oito2_settings` (agora `oito2_ui_platform`), publicados até a 0.2.0: veja [Migração](../guides/migration.md).
 
